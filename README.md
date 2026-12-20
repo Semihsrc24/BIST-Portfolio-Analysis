@@ -1,4 +1,4 @@
-# BIST | Portföy, haberler ve hisse sıralaması
+# BIST-Portfolio-Analysis
 
 Flutter ve FastAPI uygulamasında portföy, favoriler, fiyat alarmları ve KAP raporları izlenir. **Analiz** ekranında V4, hisseleri 10 seanslık beklenen göreceli getiriye göre sıralar. V3, 60 dakikalık deneysel sıralamadır. Her iki model araştırma amaçlıdır. Otomatik işlem kapalıdır.
 
