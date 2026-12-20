@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIST · Model karşılaştırması</title>
+<title>BIST · Model comparison</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f1,#121919);--ink:light-dark(#172f31,#eff8f7);
 --paper:light-dark(#fff,#1c2628);--muted:light-dark(#516366,#afc2c0);--line:light-dark(#dce4e3,#374648);
@@ -33,82 +33,82 @@ table{font-size:.86rem}td,th{padding:8px 2px}button{font-size:.9rem}nav{width:10
 </head>
 <body>
 <main>
-<header><span>BIST &nbsp; / &nbsp; MODEL ARAŞTIRMASI</span><span>ARALIK 2026</span></header>
-<h1>Beş dakikalık verinin katkısı</h1>
-<nav aria-label="Tahmin ufku"><button id="matched" aria-pressed="true">5 seans sonra</button><button id="minute" aria-pressed="false">5 dakika sonra</button></nav>
+<header><span>BIST &nbsp; / &nbsp; MODEL RESEARCH</span><span>DECEMBER 2026</span></header>
+<h1>Do five-minute bars improve forecasts?</h1>
+<nav aria-label="Forecast horizon"><button id="matched" aria-pressed="true">Five sessions ahead</button><button id="minute" aria-pressed="false">Five minutes ahead</button></nav>
 <p id="scope"></p>
 <section>
-<div class="row"><h2>Test sonuçları</h2><select id="date" aria-label="Test günü"></select></div>
+<div class="row"><h2>Test results</h2><select id="date" aria-label="Test date"></select></div>
 <div id="legend" class="legend"></div>
 <div id="bars" aria-live="polite"></div>
 <small id="sample"></small>
 </section>
 <div class="duo">
-<section><div class="row"><h2>Hata matrisi</h2><select id="method" aria-label="Matris için model"></select></div>
-<table id="matrix" aria-label="Satırlarda gerçek sonuçlar, sütunlarda tahminler"></table>
-<small>Satırlar gerçek sınıfı, sütunlar tahmini gösterir.</small>
+<section><div class="row"><h2>Confusion matrix</h2><select id="method" aria-label="Model for confusion matrix"></select></div>
+<table id="matrix" aria-label="Actual classes in rows, predictions in columns"></table>
+<small>Rows show actual classes. Columns show predictions.</small>
 <p id="errors" aria-live="polite"></p></section>
-<section><h2>Tüm test dönemi</h2>
-<table id="summary" aria-label="Test dönemi ve basit kurallar"></table>
+<section><h2>Full test period</h2>
+<table id="summary" aria-label="Test results and baseline rules"></table>
 <small id="note"></small></section>
 </div>
 <section>
-<h2>AL sinyallerini artırınca ne değişti?</h2>
-<p>Bu ek deneyde karar ağırlıkları doğrulama verisinden seçildi. İlk sonuçlar görüldükten sonra aynı test dönemi tekrar kullanıldı. Yeni tarihlerde doğrulama gerekiyor.</p>
-<table id="calibration" aria-label="AL odaklı kararın tüm dönem sonuçları"></table>
+<h2>What changed when the model issued more Buy signals?</h2>
+<p>We selected decision weights on the validation set and reused the test period after reviewing the initial results. These findings need to be checked on new dates.</p>
+<table id="calibration" aria-label="Full-period results for the Buy-focused rule"></table>
 <small id="tradeoff"></small>
 </section>
-<section><details><summary>Yöntem ve sınırlar</summary>
-<p>Her tahminin girdisi aynı seanstaki 50 kesintisiz beş dakikalık çubuktan oluşur. XGBoost, LightGBM ve dört katmanlı LSTM ile bunların birleşimleri doğrulama döneminde karşılaştırıldı. AL ağırlığı da bu dönemde belirlendi.</p>
-<p>Günlük V2 kapanış ve haber verisini kullanır. Beş dakikalık modelin son girdisi 17.55’te başlayan çubuktur. Birleşik tahmin günlük veriler hazır olunca hesaplanır. Bu deneyde modellerin eğitim geçmişleri farklıdır.</p>
-<p>İşlem görmeyen aralıklar doldurulmadı. Yalnızca güncel sembol listesi ve yeterli verisi olan örnekler kapsandı. Aynı güne ait tahminler ile üst üste binen zaman pencereleri bağımsız sayılmaz. Getiri ve işlem maliyetleri ölçülmedi.</p>
+<section><details><summary>Method and limitations</summary>
+<p>Each prediction uses 50 consecutive five-minute bars from a single trading session. We compared XGBoost, LightGBM, a four-layer LSTM and their ensembles on the validation set. We also used that set to select the weight for the Buy class.</p>
+<p>Daily V2 uses closing prices and news. The last five-minute bar starts at 17:55. The combined forecast becomes available once the daily inputs are ready. The models were trained on different historical periods.</p>
+<p>We left intervals without trades empty and included only stocks on the current list with enough data. Predictions from the same day and overlapping windows are correlated. The study did not measure trading returns or transaction costs.</p>
 </details></section>
-<footer>Kaynaklar · Yahoo Finance / yfinance ve günlük V2 test arşivi &nbsp; · &nbsp; Araştırma amaçlıdır.</footer>
+<footer>Sources · Yahoo Finance via yfinance and the Daily V2 test archive &nbsp; · &nbsp; For research only</footer>
 </main>
 <script>
 const data=__DATA__
 const $=id=>document.getElementById(id)
-const fmt=n=>n.toLocaleString("tr-TR")
-const pct=n=>"%"+(100*n).toFixed(2).replace(".",",")
-const day=d=>d.split("-").reverse().join(".")
-const labels=["SAT","TUT","AL"],colors=["var(--main)","var(--second)","var(--last)"]
-const measures=[["Doğruluk",m=>m.accuracy],["AL F1",m=>m.classes.AL.f1],["AL recall",m=>m.classes.AL.recall],["AL precision",m=>m.classes.AL.precision]]
+const fmt=n=>n.toLocaleString("en-US")
+const pct=n=>(100*n).toFixed(2)+"%"
+const day=d=>d
+const labels=["Sell","Hold","Buy"],colors=["var(--main)","var(--second)","var(--last)"]
+const measures=[["Accuracy",m=>m.accuracy],["Buy F1",m=>m.classes.AL.f1],["Buy recall",m=>m.classes.AL.recall],["Buy precision",m=>m.classes.AL.precision]]
 let current,methods,names
 function matrix(){
  const m=methods[+$("method").value], cm=m.confusion_matrix, buy=m.classes.AL
- $("matrix").innerHTML="<thead><tr><th>Gerçek ↓</th>"+labels.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+
+ $("matrix").innerHTML="<thead><tr><th>Actual ↓</th>"+labels.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+
  cm.map((row,i)=>"<tr><th>"+labels[i]+"</th>"+row.map((n,j)=>'<td class="'+(i===j?'hit':'')+'">'+fmt(n)+'</td>').join("")+"</tr>").join("")+"</tbody>"
- $("errors").textContent=fmt(buy.predicted)+" AL tahmininin "+fmt(cm[2][2])+" tanesi doğru, "+fmt(buy.predicted-cm[2][2])+" tanesi yanlış. Kaçırılan AL sayısı "+fmt(buy.actual-cm[2][2])+"."
+ $("errors").textContent="Of "+fmt(buy.predicted)+" Buy predictions, "+fmt(cm[2][2])+" were correct and "+fmt(buy.predicted-cm[2][2])+" were incorrect. The model missed "+fmt(buy.actual-cm[2][2])+" actual Buy cases."
 }
 function compare(){
  const d=data[current], g=d.by_day[+$("date").value], m=g?g.model:d.selected
  methods=current==="matched"?[g?g.daily:d.daily,m,g?g.hybrid:d.hybrid]:[m]
  $("bars").innerHTML=measures.map(([title,fn])=>"<div><b>"+title+"</b>"+methods.map((s,i)=>
  '<div class="bar" aria-label="'+names[i]+'"><div class="track"><i style="width:'+100*fn(s)+'%;background:'+colors[i]+'"></i></div>'+pct(fn(s))+'</div>').join("")+"</div>").join("")
- $("sample").textContent=fmt(m.rows)+" tahmin · "+fmt(m.classes.AL.actual)+" gerçek AL · Çubuk ölçeği %0–100"
+ $("sample").textContent=fmt(m.rows)+" predictions · "+fmt(m.classes.AL.actual)+" actual Buy cases · Bar scale 0–100%"
  matrix()
 }
 function show(key){
  current=key
  const d=data[key], paired=key==="matched"
- names=paired?["Günlük V2","5 dk veri","Birleşik"]:["5 dk veri"]
+ names=paired?["Daily V2","Five-minute bars","Combined"]:["Five-minute bars"]
  for(const k of ["matched","minute"])$(k).setAttribute("aria-pressed",String(key===k))
- $("scope").textContent=day(d.test.first)+" – "+day(d.test.last)+" · "+d.stocks+" hisse · "+d.test.days+" seans. "+
- (paired?"Aynı hisse ve tarihlerde, beş seanslık kapanış getirisi en az %2 ise AL, −%3 veya daha düşükse SAT, diğer durumlarda TUT.":"Bir sonraki çubukta yükseliş AL, değişmeyen fiyat TUT, düşüş SAT. Bu hedef, beş seanslık tahminden farklıdır.")
+ $("scope").textContent=day(d.test.first)+" – "+day(d.test.last)+" · "+d.stocks+" stocks · "+d.test.days+" trading sessions. "+
+ (paired?"We compare the same stocks on the same dates. A five-session close-to-close return of at least 2% is a Buy, a return of −3% or less is a Sell, and all other returns are Hold.":"The next bar determines the label. A price increase is a Buy, no change is a Hold, and a decrease is a Sell. This target differs from the five-session forecast.")
  $("legend").innerHTML=names.map((n,i)=>'<span><i class="dot" style="background:'+colors[i]+'"></i>'+n+'</span>').join("")
- $("date").replaceChildren(new Option("Tüm günler","-1"),...d.by_day.map((g,i)=>new Option(day(g.date),String(i))))
+ $("date").replaceChildren(new Option("All dates","-1"),...d.by_day.map((g,i)=>new Option(day(g.date),String(i))))
  $("method").replaceChildren(...names.map((n,i)=>new Option(n,String(i))))
  $("method").value=paired?"1":"0"
  $("method").hidden=!paired
- const rows=paired?[[names[0],d.daily],[names[1],d.selected],[names[2],d.hybrid]]:[[names[0],d.selected],["Ters yön",d.baselines.reversal]]
- rows.push(["Hep TUT",d.baselines.always_hold],["Hep AL",d.baselines.always_buy],["Hep SAT",d.baselines.always_sell])
- const tests=paired?[["Günlük V2",d.daily]]:[["5 dk",d.selected],["5 dk · AL odaklı",d.calibration.selected]]
- if(paired)tests.push(["Birleşik",d.hybrid],["Birleşik · AL odaklı",d.calibration.hybrid])
- $("calibration").innerHTML="<thead><tr><th>Yöntem</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th></tr></thead><tbody>"+tests.filter(([,m])=>m).map(([n,m])=>"<tr><td>"+n+"</td>"+measures.slice(0,3).map(([,fn])=>"<td>"+pct(fn(m))+"</td>").join("")+"</tr>").join("")+"</tbody>"
- $("tradeoff").textContent=Object.entries(d.calibration).map(([name,m])=>(name==="hybrid"?"Birleşik model":"5 dk modeli")+" AL odaklı ayarda "+fmt(m.classes.AL.predicted)+" kez AL dedi. Bu sinyallerin "+pct(m.classes.AL.precision)+" kadarı doğru çıktı.").join(" ")
- if(paired&&!d.calibration.selected)$("tradeoff").textContent+=" Yalnızca 5 dk verisi kullanan model doğrulamada tüm sınıflar için gereken alt sınırları karşılayamadı."
- $("summary").innerHTML="<thead><tr><th>Yöntem</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th></tr></thead><tbody>"+rows.map(([n,m])=>"<tr><td>"+n+"</td>"+measures.slice(0,3).map(([,fn])=>"<td>"+pct(fn(m))+"</td>").join("")+"</tr>").join("")+"</tbody>"
- $("note").textContent=paired?fmt(d.daily_pool)+" günlük tahminin "+fmt(d.observations)+" tanesi eşleşti. Yeterli verisi olmayan "+fmt(d.excluded_unmatched)+" tahmin kıyas dışında kaldı.":"Ters yön kuralı son fiyat hareketinin tersini tahmin eder. Fiyat sabitse TUT der. Hep AL kuralı tüm AL örneklerini yakalarken diğer sınıfları kaçırır."
+ const rows=paired?[[names[0],d.daily],[names[1],d.selected],[names[2],d.hybrid]]:[[names[0],d.selected],["Reversal",d.baselines.reversal]]
+ rows.push(["Always Hold",d.baselines.always_hold],["Always Buy",d.baselines.always_buy],["Always Sell",d.baselines.always_sell])
+ const tests=paired?[["Daily V2",d.daily]]:[["5 min",d.selected],["5 min · Buy-focused",d.calibration.selected]]
+ if(paired)tests.push(["Combined",d.hybrid],["Combined · Buy-focused",d.calibration.hybrid])
+ $("calibration").innerHTML="<thead><tr><th>Method</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th></tr></thead><tbody>"+tests.filter(([,m])=>m).map(([n,m])=>"<tr><td>"+n+"</td>"+measures.slice(0,3).map(([,fn])=>"<td>"+pct(fn(m))+"</td>").join("")+"</tr>").join("")+"</tbody>"
+ $("tradeoff").textContent=Object.entries(d.calibration).map(([name,m])=>(name==="hybrid"?"The combined model":"The five-minute model")+" issued "+fmt(m.classes.AL.predicted)+" Buy signals under the Buy-focused rule. Of those, "+pct(m.classes.AL.precision)+" were correct.").join(" ")
+ if(paired&&!d.calibration.selected)$("tradeoff").textContent+=" The model using only five-minute bars did not meet the minimum validation thresholds for all classes."
+ $("summary").innerHTML="<thead><tr><th>Method</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th></tr></thead><tbody>"+rows.map(([n,m])=>"<tr><td>"+n+"</td>"+measures.slice(0,3).map(([,fn])=>"<td>"+pct(fn(m))+"</td>").join("")+"</tr>").join("")+"</tbody>"
+ $("note").textContent=paired?fmt(d.observations)+" of "+fmt(d.daily_pool)+" daily forecasts had matching intraday data. We excluded "+fmt(d.excluded_unmatched)+" forecasts with insufficient data.":"The reversal rule predicts the opposite of the last price move and selects Hold if the price was unchanged. Always Buy captures every Buy case and misses both other classes."
  compare()
 }
 $("matched").onclick=()=>show("matched")

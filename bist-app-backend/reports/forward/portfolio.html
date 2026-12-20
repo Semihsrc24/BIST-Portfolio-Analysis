@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BIST · Hibrit yön tahmini</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIST · Hybrid direction forecast</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#192f34;font:16px/1.55 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
 main{width:min(970px,94%);margin:3% auto}article,header{padding:clamp(16px,3vw,36px);border-radius:16px;margin-bottom:14px;background:white}
@@ -13,29 +13,29 @@ summary{cursor:pointer;padding:8px 0;font-weight:600;color:#086b64}details,artic
 @media(max-width:630px){table{font-size:clamp(10.5px,2.8vw,14px);table-layout:fixed}th,td{padding:7px 1px;overflow-wrap:anywhere}th:first-child{width:26%}article{padding:12px}}
 @media print{body{font-size:11px;background:white}main{width:100%}article,header{margin:0;padding:12px}header{color:#12353b;background:white}header p,small{color:#365c61}td,th{padding:4px}}
 </style></head>
-<body><main><header><small>BIST &nbsp; / &nbsp; MAKİNE ÖĞRENMESİ &nbsp; · &nbsp; ARALIK 2026</small>
-<h1>Haberler ve fiyatlarla yön tahmini</h1>
-<p>Bir sonraki beş dakikada kapanışın yükselmesini, aynı kalmasını veya düşmesini tahmin eden üç sınıflı model. Türkçe haber duygu puanları, KAP açıklamaları ve bilanço oranları fiyat ve hacimle birlikte kullanıldı.</p></header>
-<article><h2>Yeni iki seanstaki performans</h2>
-<p>16–17 Aralık 2026 · 418 hisse · 24.350 tahmin. Sinyallerin tamamı ölçüldü. AL için precision verilen sinyallerin isabetini, recall yükselişlerin yakalanma oranını gösteriyor.</p>
-<table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Hibrit</th><td>%50,97</td><td>%45,54</td><td>%45,21</td><td>%45,87</td></tr><tr><th>AL odaklı hibrit</th><td>%48,64</td><td>%53,28</td><td>%75,35</td><td>%41,21</td></tr><tr><th>Önceki model</th><td>%49,89</td><td>%49,61</td><td>%58,50</td><td>%43,06</td></tr><tr><th>Önceki AL odaklı</th><td>%47,80</td><td>%52,45</td><td>%74,86</td><td>%40,36</td></tr><tr><th>Son yönün tersi</th><td>%45,47</td><td>%45,82</td><td>%50,76</td><td>%41,75</td></tr></table>
-<p>AL odaklı hibrit <b>5.705 yükselişi</b> yakaladı ve 8.139 yanlış AL sinyali verdi. %85 doğruluk hedefine ulaşılamadı. İki günlük örnek uzun dönem için yeterli kanıt sunmuyor.</p>
-<details><summary>Günlere göre sonuçlar</summary><h3>2026-12-16</h3><table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Hibrit</th><td>%51,50</td><td>%45,30</td><td>%43,83</td><td>%46,88</td></tr><tr><th>AL odaklı hibrit</th><td>%49,08</td><td>%52,98</td><td>%73,54</td><td>%41,40</td></tr></table><h3>2026-12-17</h3><table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Hibrit</th><td>%50,45</td><td>%45,76</td><td>%46,57</td><td>%44,98</td></tr><tr><th>AL odaklı hibrit</th><td>%48,21</td><td>%53,57</td><td>%77,13</td><td>%41,03</td></tr></table></details></article>
-<article><h2>Haberler kararı ne kadar değiştirdi?</h2>
-<p>Hibrit modelin girdilerinde 2.714 tahmin için son üç günden haber, 2.866 tahmin için son yedi günden KAP duyurusu vardı. Eksik kaynaklarda fiyat ve mevcut diğer özellikler kullanıldı.</p>
-<p>Haber puanı kaldırıldığında 119 AL olasılığı ve <b>2 sınıf kararı</b> değişti. Haber puanı olmadan doğruluk %50,98 oldu. Bu kontrol eğitimde öğrenilen ilişkinin nedensel olduğunu göstermez.</p>
-<p>15 Aralık’ta sabitlenen haber arşiviyle ilk doğruluk %50,98 oldu. Üstteki tabloda dönem sonrasında alınan haberler yayın saatlerine göre eklendi. Model ağırlıkları ve eşikler aynı kaldı.</p></article>
-<article><h2>TCN + GRU ile ek deney</h2>
-<p>Fiyat serileri nedensel evrişim ve GRU katmanlarından geçti. Haber, KAP ve finansal oranlar doğrudan karar katmanına eklendi. Bu mimari önceki sonuçlar görüldükten sonra denendi.</p>
-<table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>TCN + GRU</th><td>%50,80</td><td>%45,29</td><td>%45,23</td><td>%45,34</td></tr><tr><th>LightGBM ile</th><td>%50,81</td><td>%44,60</td><td>%43,52</td><td>%45,74</td></tr><tr><th>AL odaklı</th><td>%48,90</td><td>%53,24</td><td>%74,71</td><td>%41,35</td></tr></table>
-<details><summary>18 Aralık · kısmi seans kontrolü</summary>
-<p>Uygulamadaki 30 sembolün 30 tanesinde saat 15.00’e kadar 300 geçerli tahmin oluştu. Daha dar hisse listesi ve kısmi seans nedeniyle bu sonuç ana teste dahil edilmedi.</p>
-<table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>TCN + GRU</th><td>%48,67</td><td>%44,98</td><td>%73,68</td><td>%32,37</td></tr><tr><th>LightGBM ile</th><td>%50,33</td><td>%44,54</td><td>%69,74</td><td>%32,72</td></tr><tr><th>AL odaklı</th><td>%37,67</td><td>%45,32</td><td>%98,68</td><td>%29,41</td></tr></table></details></article>
-<article><h2>Zamana göre doğrulama ve maliyet</h2>
-<p>LightGBM her dönemin öncesindeki verilerle yeniden eğitildi. Bu bölüm hibritin ağaç bileşenini ölçüyor.</p>
-<table><tr><th>Dönem</th><th>Tahmin</th><th>Doğruluk</th></tr><tr><th>2026-11-04 – 2026-11-17</th><td>151.275</td><td>%49,66</td></tr><tr><th>2026-11-18 – 2026-12-01</th><td>125.800</td><td>%50,64</td></tr><tr><th>2026-12-02 – 2026-12-15</th><td>119.016</td><td>%49,37</td></tr></table>
-<p>30 seansta AL sonrası bir sonraki çubuğun açılışından kapanışına kadar yapılan varsayımsal işlemlerin toplam getirisi masrafsız %2,89, alış ve satışta ayrı ayrı 5 baz puan maliyetle %-16,96 oldu. Emir gerçekleşmesi ve piyasa etkisi doğrulanmadı.</p>
-<details><summary>Mimari ve sınırlar</summary>
-<p>50 ardışık çubuk üzerinden LightGBM, PatchTST ve Temporal Fusion Transformer tabanlı tek ufuklu sınıflandırıcılar eğitildi. Karar ağırlıkları 2–15 Aralık döneminde seçildi. Hisse evreninde güncel kodlar kullanıldığı için geçmişte kapanan şirketler eksik kalabilir. Örtüşen pencereler bağımsız gözlem sayılmaz.</p>
-<p>Veri kaynakları Yahoo Finance, Google Haberler, KAP ve Hugging Face üzerindeki umarigan/stock_intraday_data arşividir. Araştırma amaçlıdır.</p></details></article>
+<body><main><header><small>BIST &nbsp; / &nbsp; MACHINE LEARNING &nbsp; · &nbsp; DECEMBER 2026</small>
+<h1>Predicting stock direction from news and prices</h1>
+<p>The model predicts whether the next five-minute close will rise, stay flat or fall. It combines prices and volume with Turkish news sentiment, KAP disclosures and financial ratios.</p></header>
+<article><h2>Two new trading sessions</h2>
+<p>December 16–17, 2026 · 418 stocks · 24,350 predictions. We scored every eligible signal. Buy precision measures how often a buy call was correct. Buy recall measures how many actual rises the model detected.</p>
+<table><tr><th>Decision</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th><th>Buy precision</th></tr><tr><th>Hybrid</th><td>50.97%</td><td>45.54%</td><td>45.21%</td><td>45.87%</td></tr><tr><th>Buy-focused hybrid</th><td>48.64%</td><td>53.28%</td><td>75.35%</td><td>41.21%</td></tr><tr><th>Previous model</th><td>49.89%</td><td>49.61%</td><td>58.50%</td><td>43.06%</td></tr><tr><th>Previous buy-focused rule</th><td>47.80%</td><td>52.45%</td><td>74.86%</td><td>40.36%</td></tr><tr><th>Reverse last move</th><td>45.47%</td><td>45.82%</td><td>50.76%</td><td>41.75%</td></tr></table>
+<p>The buy-focused hybrid caught <b>5,705 rises</b> and made 8,139 false buy calls. Accuracy fell short of 85%. Two days cannot establish long-term performance.</p>
+<details><summary>Results by day</summary><h3>2026-12-16</h3><table><tr><th>Decision</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th><th>Buy precision</th></tr><tr><th>Hybrid</th><td>51.50%</td><td>45.30%</td><td>43.83%</td><td>46.88%</td></tr><tr><th>Buy-focused hybrid</th><td>49.08%</td><td>52.98%</td><td>73.54%</td><td>41.40%</td></tr></table><h3>2026-12-17</h3><table><tr><th>Decision</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th><th>Buy precision</th></tr><tr><th>Hybrid</th><td>50.45%</td><td>45.76%</td><td>46.57%</td><td>44.98%</td></tr><tr><th>Buy-focused hybrid</th><td>48.21%</td><td>53.57%</td><td>77.13%</td><td>41.03%</td></tr></table></details></article>
+<article><h2>How much did news change the decisions?</h2>
+<p>News from the preceding three days matched 2,714 predictions. KAP disclosures from the preceding seven days matched 2,866. Other predictions used prices and the available features.</p>
+<p>Removing news changed 119 buy probabilities and <b>2 class decisions</b>. Accuracy without news was 50.98%. This sensitivity check cannot establish causality.</p>
+<p>With the news archive fixed on December 15, initial accuracy was 50.98%. The table above adds later-retrieved headlines by publication time, with weights and thresholds held constant.</p></article>
+<article><h2>Additional TCN + GRU experiment</h2>
+<p>Causal convolutions and a GRU processed price sequences. The decision layer also received news, KAP and financial ratios. This experiment followed the first evaluation.</p>
+<table><tr><th>Decision</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th><th>Buy precision</th></tr><tr><th>TCN + GRU</th><td>50.80%</td><td>45.29%</td><td>45.23%</td><td>45.34%</td></tr><tr><th>With LightGBM</th><td>50.81%</td><td>44.60%</td><td>43.52%</td><td>45.74%</td></tr><tr><th>Buy-focused</th><td>48.90%</td><td>53.24%</td><td>74.71%</td><td>41.35%</td></tr></table>
+<details><summary>December 18 · Partial session</summary>
+<p>By 15:00, 30 of the 30 tracked stocks produced 300 valid predictions. We excluded this smaller universe and partial session from the main test.</p>
+<table><tr><th>Decision</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th><th>Buy precision</th></tr><tr><th>TCN + GRU</th><td>48.67%</td><td>44.98%</td><td>73.68%</td><td>32.37%</td></tr><tr><th>With LightGBM</th><td>50.33%</td><td>44.54%</td><td>69.74%</td><td>32.72%</td></tr><tr><th>Buy-focused</th><td>37.67%</td><td>45.32%</td><td>98.68%</td><td>29.41%</td></tr></table></details></article>
+<article><h2>Walk-forward validation and costs</h2>
+<p>We refitted LightGBM before each period using only earlier observations. This section evaluates the tree component of the hybrid.</p>
+<table><tr><th>Period</th><th>Predictions</th><th>Accuracy</th></tr><tr><th>2026-11-04 – 2026-11-17</th><td>151,275</td><td>49.66%</td></tr><tr><th>2026-11-18 – 2026-12-01</th><td>125,800</td><td>50.64%</td></tr><tr><th>2026-12-02 – 2026-12-15</th><td>119,016</td><td>49.37%</td></tr></table>
+<p>Over 30 sessions, simulated trades from the next open to the next close after each buy returned 2.89% before costs and -16.96% at 5 bp per side. We did not verify fills or market impact.</p>
+<details><summary>Model design and limitations</summary>
+<p>LightGBM, PatchTST and Temporal Fusion Transformer classifiers used 50 consecutive bars and a single horizon. We selected weights on December 2–15. The current stock list may omit delisted firms. Overlapping windows are dependent.</p>
+<p>Sources include Yahoo Finance, Google News, KAP and the umarigan/stock_intraday_data archive on Hugging Face. For research use.</p></details></article>
 </main></body></html>

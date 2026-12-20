@@ -1,72 +1,47 @@
 # BIST-Portfolio-Analysis
 
-Flutter ve FastAPI uygulamasında portföy, favoriler, fiyat alarmları ve KAP raporları izlenir. **Analiz** ekranında V4, hisseleri 10 seanslık beklenen göreceli getiriye göre sıralar. V3, 60 dakikalık deneysel sıralamadır. Her iki model araştırma amaçlıdır. Otomatik işlem kapalıdır.
+A Flutter client and FastAPI backend for tracking Borsa İstanbul portfolios, watchlists, price alerts and company disclosures. The research models rank stocks by expected return relative to the market. **Automated trading is disabled.**
 
-## Analiz ekranı ve API
+The default V4 model ranks stocks over ten trading sessions. V3 is an experimental 60-minute model. Both use local data archives. The repository includes source code, tests and research results. You need the data files and trained weights listed below to serve rankings.
 
-- `BIST_MODEL_VARIANT=auto`, `bist-app-backend/saved_models/v4/policy.json` varsa V4'ü, aksi halde V2'yi seçer. Seçilen modelin dosyaları eksik veya bozuksa analizler kullanılamaz. V4'ü zorunlu tutmak için `BIST_MODEL_VARIANT=v4` kullanın.
-- `GET /rankings/status` ile etkin modeli ve işlem durumunu kontrol edin. `GET /rankings/v4`, `GET /rankings/v4/{symbol}` ve `GET /rankings/v3` yerel arşivlerden beslenir. Veri tarihi `as_of` alanındadır. Arşivi yeniledikten sonra sunucuyu yeniden başlatın.
-- V4 ile `GET /analyze/{symbol}` ve `GET /signals/all`, `model_mode="ranking"`, `all_rank`, `all_count`, `liquid_rank`, `liquid_count`, `score_bps` ve `trade_enabled=false` döndürür. Genel sıra tüm aktif hisseler içindeki konumdur. Likit-100 dışındaki hisseler için `liquid_rank` boştur. Liste takip edilen hisseleri genel sıralarına göre gösterir.
-- Puan, modelin göreceli getiri tahminidir. 100 baz puan 1 yüzde puanına karşılık gelir. V4 sınıf olasılığı, güven yüzdesi veya AL/TUT/SAT önerisi üretmez. Haber ve KAP bilgileri sıralamayı etkilemez. Eski V2 ve temel sınıflandırıcı kendi olasılık alanlarını korur.
-- **Uyumluluk için API ile birlikte Flutter istemcisini de güncelleyin.** Eski web derlemeleri eksik alanları sıfır veya TUT olarak yorumlayabilir.
+## Research results
 
-> Yeni geliştiriciler ve yapay zekâ ajanları için tüm deneylerin özeti, kesin kurallar ve devir notu: [AGENTS.md](AGENTS.md)
+| Model | Evaluation | Main result | Limitation |
+| --- | --- | --- | --- |
+| [V4 · Two-week rankings](bist-app-backend/reports/v4/README.md) | 2025–2026 | Net return of −13.0% vs. −22.1% for the equal-weighted Liquid-100 | The passive BIST 100 gained 9.4% over the same period. |
+| [V3 · Hourly rankings](bist-app-backend/reports/v3/README.md) | 17 held-out sessions | The top five stocks returned 5.15% before costs. | Net return fell to −12.86% after commissions and the estimated spread. |
+| [V2 · Five-session classification](bist-app-backend/reports/v2.md) | 279,046 observations | The validation-selected ensemble reached 39.80% accuracy. | Most predicted buys missed the return threshold. |
 
-## V4: Haftalık / iki haftalık kesitsel sıralama ve düşük devirli portföy (2000–2026)
+### V4 and portfolio turnover
 
-[V4 raporu ve tekrar adımları](bist-app-backend/reports/v4/README.md) · [Doğrulama (2023–2024)](bist-app-backend/reports/v4/validation.json) · [Test (2025–2026)](bist-app-backend/reports/v4/test.json)
+We tested weekly and biweekly open-to-open rankings on daily records for 631 stocks from 2000 to 2026. The LightGBM model uses 59 features available at decision time. We selected `h10_huber_liq` on 2023–2024 data and fixed the rules before testing. The model's daily Spearman rank correlation with subsequent excess returns averaged **0.0950** across all stocks and **0.0792** among the 100 most liquid.
 
-26 yıllık günlük BIST arşivinde (631 hisse, 59 nedensel özellik) 1–2 haftalık açılıştan açılışa piyasa-üstü kesitsel sıralama ve pozisyon tutma tamponu (hysteresis) test edildi. 2023–2024 doğrulamasında dondurulan 2 haftalık model (`h10_huber_liq`, `top=10, keep=20`), 2025–2026 testinde tüm hisselerde **+0,0950 IC** (Likit-100'de **+0,0792 IC**) elde etti. Tampon devir hızını %52'den **%29,5**'e, 15 bp/yön varsayımıyla maliyeti dönem başı **8,8 bp**'ye çekerek net getiriyi −%23,3'ten **−%13,0**'a iyileştirdi ve eşit ağırlıklı Likit-100 kıyasını (−%22,1) **+9,1 puan** geçti. Ancak aynı dönemde pasif **BIST 100 (`XU100`) +%9,4** (dolar bazlı −%24,5; V4 −%40,0 USD) getirirken V4 2025'te +%37,4 kazanıp 2026'da −%53,9 düştü (sert faktör rotasyonu ve düşük oynaklık yoğunlaşması).
+The portfolio holds ten stocks and retains existing positions while they remain eligible and rank in the top 20. This reduced turnover from 52% to 29.5%. At 15 basis points per side, costs fell to 8.8 basis points per holding period. Net return improved from −23.3% to −13.0%, beating the equal-weighted Liquid-100 by 9.1 percentage points. A separate cost model using half a BIST tick and a 5 bp commission per side produced −11.66%.
 
-Yön başına 5 baz puan komisyon ve yarım BIST fiyat adımıyla V4 testinde net sonuç **−%11,66** oldu. Doğrulamadaki göreceli üstünlük işlem izni sağlamaz. Tarihsel raporlardaki `trade=true` eski doğrulama kuralının sonucudur. Serviste işlem kapalıdır.
+Exposure to low-volatility stocks made performance sensitive to changes in market conditions. One starting schedule gained 37.4% in 2025 and lost 53.9% in 2026. In US dollars the strategy returned −40.0% over the test period, compared with −24.5% for the BIST 100.
 
-## V3: 60 dakikalık piyasa-üstü sıralama, maliyet ve KAP olay analizi
+[Validation results](bist-app-backend/reports/v4/validation.json) · [Test results](bist-app-backend/reports/v4/test.json)
 
-[V3 raporu ve tekrar adımları](bist-app-backend/reports/v3/README.md) · [Test ve ileri test sonuçları](bist-app-backend/reports/v3/test.json) · [Eski AL sinyali maliyet denetimi](bist-app-backend/reports/v3/old_signal_costs.json) · [KAP olay analizi](bist-app-backend/reports/v3/kap_events.json)
+### V3 and intraday costs
 
-5 dakikalık ham yön tahmini yerine, 628 BIST hissesinde 41 nedensel özellikle *"bir sonraki 60 dakikada ortalama BIST hissesini hangi hisseler geçer?"* sorusu LightGBM Huber (`huber_31`) ile modellendi. Doğrulamada dondurulan model hiç görülmemiş 17 seanslık testte tüm hisselerde **+0,0861 IC** (likit 150'de **+0,0664 IC**), 16–17 Aralık ileri testinde **+0,1138 IC** (likit 150'de **+0,1378 IC**) elde etti ve basit geri dönüş kurallarını geçti. Likit 150 içinde saat başı en üst 5 hisse seçildiğinde test brüt getirisi **+%5,15** olurken eşit ağırlıklı endeks brüt **−%6,72** düştü (+10,1 bp/saat brüt alfa); ancak yön başı 5 bp komisyon + yarım BIST fiyat adımı (ortalama 15,8 bp) sonrası net getiri **−%12,86** oldu (`trade = false`). Eski 5 dakikalık modelin %80,2 isabetli en güçlü %0,1 AL sinyallerinin medyan fiyatı 0,71 TL, maliyeti 160,2 bp ve net getirisi **−135,8 bp** çıktı. Seans içi 339 KAP duyurusunun 30–60 dakikalık olay analizinde pozitif ton testte genellenmedi ve tüm gruplarda net getiri negatif kaldı.
+V3 asks which of 628 stocks will outperform the average stock over the next hour. The LightGBM Huber model (`huber_31`) uses 41 features. Its information coefficient (IC) was 0.0861 overall and 0.0664 for the most liquid 150 stocks. On December 16–17, the forward test produced ICs of 0.1138 and 0.1378 respectively.
 
-## Küresel haberler ve emtia fiyatlarıyla hibrit model
+The top-five portfolio earned 10.1 bp per hour above the equal-weighted benchmark before costs. The benchmark lost 6.72% overall. Estimated round-trip costs averaged 15.8 bp, enough to eliminate the advantage. The strongest 0.1% of earlier five-minute buy signals were 80.2% directionally correct but had a median share price of TRY 0.71, cost 160.2 bp per round trip and lost 135.8 bp net. Positive language in 339 intraday KAP disclosures did not predict excess returns consistently over 30 or 60 minutes.
 
-[Çevrimdışı proje özeti](bist-app-backend/reports/global/portfolio.html) · [Ortak koşullarda karşılaştırma](bist-app-backend/reports/global/reference.json)
+[Hourly results](bist-app-backend/reports/v3/test.json) · [Buy signal audit](bist-app-backend/reports/v3/old_signal_costs.json) · [Disclosure study](bist-app-backend/reports/v3/kap_events.json)
 
-CatBoost ve TCN + GRU birleşimi, şirket eğilimlerini haber duyarlılığı, KAP, finansal oranlar, altın, petrol, kur ve piyasa göstergeleriyle birlikte değerlendirdi. 16–17 Aralık’ta doğruluk %50,64 oldu. Önceki hibrit aynı piyasa ortalamasıyla yeniden çalıştırıldığında %51,15 elde etti. 18 Aralık’ta daha önce değerlendirilmemiş 2.940 örnekte sırasıyla %49,39 ve %48,61 ölçüldü. Tek kısmi seans kalıcı üstünlük göstermiyor. Bu modeller araştırma aşamasındadır.
+## Local setup
 
-## Hibrit modelin 16–17 Aralık 2026 testi (ilk arşiv)
+We tested with Python 3.12 and Flutter 3.41.5. Training data, model weights and compiled web assets are excluded from Git. Older V2 demo archives do not include V4.
 
-Türkçe haber duygu puanları, KAP duyuruları, finansal oranlar ve fiyat özellikleri LightGBM ile işlendi. Bu çıktı PatchTST ve Temporal Fusion Transformer tabanlı zaman serisi modelleriyle birleştirildi. 418 hissede 24.350 tahminin tamamında sonraki beş dakikanın yönü ölçüldü. Güncel haberlerle genel doğruluk %50,97 oldu. AL odaklı ayrı kararda AL F1 %53,28 ve AL recall %75,35, genel doğruluk ise %48,64 oldu. İki seans uzun dönem performansı göstermiyor.
+| Variant | Files required under `bist-app-backend/` |
+| --- | --- |
+| V4 | `saved_models/v4/model.txt`, `saved_models/v4/policy.json`, `data/v2/prices.csv.gz` and `data/v2/calendar.csv` |
+| V3 | `saved_models/v3/` and `data/intraday/v3/` |
 
-[Proje özeti](bist-app-backend/reports/forward/portfolio.html) · [Deney tasarımı ve sınırlamalar](bist-app-backend/reports/forward/README.md) · [Yeni seansların tüm sonuçları](bist-app-backend/reports/forward/test_rss.json)
+See the [V4 experiment](bist-app-backend/reports/v4/README.md) for training steps and the [model archive](bist-app-backend/reports/model_archive.md) for file checks and backups. V4 does not require PyTorch or Transformers.
 
-## Beş dakikalık verinin katkısı
-
-628 hisseden 3.184.743 temiz beş dakikalık kayıtla XGBoost, LightGBM ve dört katmanlı LSTM eğitildi. Sonraki beş dakikanın yönü 206.396 test örneğinde %49,56 doğrulukla tahmin edildi. AL F1 %49,92 ve AL recall %55,43 oldu. Son hareketin tersini tahmin eden kuralın doğruluğu %44,94 oldu.
-
-Günlük V2 ile karşılaştırma için beş seanslık hedef ayrıca modellendi. Aynı 3.164 hisse ve tarih çiftinde günlük model %34,77, beş dakikalık model %40,80 ve birleşim %41,02 doğruluk elde etti. Bu kısa dönemde sürekli SAT kuralı %41,43 doğruluğa ulaştı. Yeni modeller araştırma aşamasında.
-
-[Deney ve AL eşik analizi](bist-app-backend/reports/intraday/README.md) · [Tarayıcıda açılabilen çevrimdışı rapor](bist-app-backend/reports/intraday/portfolio.html) · [Veri denetimi](bist-app-backend/reports/intraday/audit.json)
-
-## Arşivdeki V2 sınıflandırma deneyi (15 Aralık 2026)
-
-631 hissenin 2.207.079 temiz işlem kaydından 1.979.513 doğrulanmış etiket üretildi. Getiri beş seans sonra en az %2 ise AL, en fazla −%3 ise SAT, arada kalırsa TUT. Testteki her uygun gözlem sayıldı. 2025–2026 tarihli 279.046 örnekte elde edilen sonuçlar aşağıdadır.
-
-| Yöntem | Doğruluk | AL precision | AL recall | AL F1 |
-| --- | ---: | ---: | ---: | ---: |
-| XGBoost | %39,40 | %36,83 | %48,41 | %41,83 |
-| LightGBM | %39,37 | %36,59 | %50,27 | %42,35 |
-| LSTM | %40,69 | %38,21 | %38,23 | %38,22 |
-| Doğrulamada seçilen birleşim | %39,80 | %36,61 | %55,74 | %44,19 |
-| Sürekli AL | %33,49 | %33,49 | %100 | %50,17 |
-
-**%85 hedefi karşılanmadı.** AL sinyallerinin çoğu hedefe ulaşmadı. Bu tabloda V2 için doğrulama döneminde seçilen karar kullanıldı. Yeni kapanışlarla yeniden eğitilen sürümün ileri test puanı henüz yoktur. Bu çalışma araştırma amaçlıdır ve yatırım tavsiyesi içermez.
-
-[Deney tasarımı ve veri denetimi](bist-app-backend/reports/v2.md) · [Tüm sınıf sonuçları](bist-app-backend/reports/v2_results.json) · [Veri kalitesi](bist-app-backend/reports/v2_data.json) · [Testler](bist-app-backend/tests)
-
-## V4 ile yerel web uygulaması
-
-Python 3.12 ve Flutter 3.41.5 ile test edildi. Git deposunda eğitim verileri, model ağırlıkları ve derlenmiş web dosyaları tutulmaz. V4 için backend altında `saved_models/v4/{model.txt,policy.json}` ile `data/v2/{prices.csv.gz,calendar.csv}` gerekir. V3 için `saved_models/v3/` ve `data/intraday/v3/` gerekir. Eski V2 demo ZIP'lerinde V4 yoktur.
-
-PowerShell'de proje kökünden çalıştırın. `.venv` ve Flutter derlemesi hazırsa kurulum ve derleme adımlarını atlayabilirsiniz.
+From the project root in PowerShell, run the following commands. Skip installation and the web build if they are already up to date.
 
 ~~~powershell
 if (!(Test-Path .venv)) { python -m venv .venv }
@@ -81,15 +56,59 @@ $env:BIST_MODEL_VARIANT="v4"
 ..\.venv\Scripts\python.exe -m uvicorn package.main:app --host 127.0.0.1 --port 8001
 ~~~
 
-[Web uygulaması](http://127.0.0.1:8001) · [API belgeleri](http://127.0.0.1:8001/docs) · [Model durumu](http://127.0.0.1:8001/rankings/status)
+[Web app](http://127.0.0.1:8001) · [API documentation](http://127.0.0.1:8001/docs) · [Model status](http://127.0.0.1:8001/rankings/status) · [Mobile setup](bist_mobile_app/README.md)
 
-Çevrimdışı modda alarm taraması ve canlı fiyat istekleri kapalıdır. `BIST_OFFLINE=0` piyasa ekranında canlı veri isteklerine izin verir. V4 sıralaması her iki modda da günlük arşivin son seansını kullanır.
+Offline mode disables alert polling and live price requests. Set `BIST_OFFLINE=0` to allow live data on the market screen. V4 uses the last archived session in either mode. Restart the server after refreshing the archive.
 
-## Araştırma arşivi ve testler
+Use `bist-app-backend/.env.example` as the configuration template. Set `JWT_SECRET` for persistent sessions. News sources include Google News RSS and optional NewsAPI access. Keep API keys and SQLite databases private. Check older Git history for credentials and databases before sharing it. The alert scheduler assumes a single server process.
 
-V4 için PyTorch veya Transformers kurulumu gerekmez. Eski [BERTurk](bist-app-backend/reports/deep_learning.md) ve [PatchTST/TFT](bist-app-backend/reports/forward/README.md) deneyleri ayrı çalışır. Ağırlıkların durumunu ve yedekleme adımlarını [model arşivi notlarında](bist-app-backend/reports/model_archive.md) bulabilirsiniz.
+## Read the API output
 
-Aşağıdaki kontrolleri proje kökünde, etkin Python ortamında çalıştırın. `check_stats.py` tarihsel V2 ölçümlerini yazdırır.
+- `BIST_MODEL_VARIANT=auto` selects V4 if its policy file exists and falls back to V2 otherwise. Set it to `v4` to require V4. Incomplete or corrupt files make analysis unavailable.
+- `GET /rankings/status` reports the active model and trading status. `GET /rankings/v4`, `GET /rankings/v4/{symbol}` and `GET /rankings/v3` return archived rankings. Check `as_of` for the data date.
+- With V4, `GET /analyze/{symbol}` and `GET /signals/all` return `model_mode="ranking"`, `all_rank`, `all_count`, `liquid_rank`, `liquid_count`, `score_bps` and `trade_enabled=false`. The list orders tracked stocks by overall rank. Stocks outside the Liquid-100 have no liquid rank.
+- The score estimates relative return in basis points. One hundred basis points equal one percentage point. V4 excludes news and KAP inputs. Only the legacy classifiers return buy, hold and sell probabilities. Historical `trade=true` values record a validation rule and do not enable trading.
+- Update the Flutter client with the API. Older builds may treat missing fields as zero or as a hold signal.
+
+## Earlier experiments
+
+### Five-minute forecasts
+
+We trained XGBoost, LightGBM and a four-layer LSTM on 3,184,743 cleaned five-minute bars from 628 stocks. On 206,396 test examples the ensemble achieved 49.56% direction accuracy, 49.92% buy F1 and 55.43% buy recall. A reversal rule reached 44.94%.
+
+For a five-session target on the same 3,164 stock-date pairs, the daily model reached 34.77% accuracy, the intraday model 40.80% and the combination 41.02%. An always-sell rule reached 41.43% in that short window.
+
+[Experiment and thresholds](bist-app-backend/reports/intraday/README.md) · [Offline report](bist-app-backend/reports/intraday/portfolio.html) · [Data audit](bist-app-backend/reports/intraday/audit.json)
+
+### News and market data
+
+On December 16–17, 2026, LightGBM combined Turkish news sentiment, disclosures, financial ratios and price features with PatchTST and Temporal Fusion Transformer predictions. Across 24,350 predictions for 418 stocks, accuracy was 50.97%. A buy-focused decision rule produced 53.28% buy F1 and 75.35% buy recall at 48.64% overall accuracy.
+
+[Forward report](bist-app-backend/reports/forward/portfolio.html) · [Design and limitations](bist-app-backend/reports/forward/README.md) · [Results](bist-app-backend/reports/forward/test_rss.json)
+
+A second hybrid used CatBoost and TCN + GRU with company trends, news, disclosures, financial ratios, gold, oil, exchange rates and market indicators. It reached 50.64% vs. 51.15% for the earlier hybrid after aligning the market average. On 2,940 new observations on December 18, the figures were 49.39% and 48.61%. One partial session cannot establish a persistent advantage.
+
+[Global report](bist-app-backend/reports/global/portfolio.html) · [Aligned comparison](bist-app-backend/reports/global/reference.json)
+
+### V2 classification · December 15, 2026
+
+Of 2,207,079 cleaned daily records, 1,979,513 had valid labels. Five-session returns of at least 2% counted as buys, returns of −3% or less as sells, and the rest as holds. The table includes every eligible test observation in 2025–2026.
+
+| Method | Accuracy | Buy precision | Buy recall | Buy F1 |
+| --- | ---: | ---: | ---: | ---: |
+| XGBoost | 39.40% | 36.83% | 48.41% | 41.83% |
+| LightGBM | 39.37% | 36.59% | 50.27% | 42.35% |
+| LSTM | 40.69% | 38.21% | 38.23% | 38.22% |
+| Validation-selected ensemble | 39.80% | 36.61% | 55.74% | 44.19% |
+| Always buy | 33.49% | 33.49% | 100% | 50.17% |
+
+The model missed the 85% target. The refit that includes newer closes has no forward score yet. All results are for research.
+
+[Class metrics](bist-app-backend/reports/v2_results.json) · [Data quality](bist-app-backend/reports/v2_data.json) · [Test suite](bist-app-backend/tests)
+
+## Run the tests
+
+Use an activated Python environment at the project root. `check_stats.py` prints historical V2 metrics. See the [research notes](AGENTS.md) and [BERTurk study](bist-app-backend/reports/deep_learning.md) for older experiments.
 
 ~~~powershell
 python -m pip install -r requirements-dev.txt
@@ -101,5 +120,3 @@ flutter pub get
 flutter test
 flutter analyze
 ~~~
-
-Backend .env.example dosyası yerel ayarlar için şablondur. Kalıcı oturumlar için JWT_SECRET gerekir. Haber servislerinde Google Haberler RSS ve isteğe bağlı NewsAPI kullanılır. SQLite dosyaları ile API anahtarları paylaşılmamalıdır. Eski Git geçmişini yayımlamadan önce önceden takibe alınmış gizli bilgileri ve veritabanlarını temizleyin. Alarm görevi tek sunucu süreci varsayar.

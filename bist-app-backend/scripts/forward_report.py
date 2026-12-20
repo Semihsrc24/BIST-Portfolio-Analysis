@@ -15,17 +15,17 @@ def render():
     tcn = read("tcn")
     partial = read("partial")
     def pct(x):
-        return (f"%{100*x:.2f}").replace(".", ",")
+        return f"{100*x:.2f}%"
     def number(x):
-        return f"{x:,}".replace(",", ".")
+        return f"{x:,}"
     def row(label, m):
         al = m["classes"]["AL"]
         return ("<tr><th>" + label + "</th>" +
                 "".join("<td>"+pct(v)+"</td>" for v in (m["accuracy"],al["f1"],al["recall"],al["precision"])) +
                 "</tr>")
-    names = {"accuracy":"Hibrit", "balanced":"AL odaklı hibrit","previous":"Önceki model",
-             "previous_buy":"Önceki AL odaklı", "reverse":"Son yönün tersi"}
-    header = "<tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr>"
+    names = {"accuracy":"Hybrid", "balanced":"Buy-focused hybrid","previous":"Previous model",
+             "previous_buy":"Previous buy-focused rule", "reverse":"Reverse last move"}
+    header = "<tr><th>Decision</th><th>Accuracy</th><th>Buy F1</th><th>Buy recall</th><th>Buy precision</th></tr>"
     main = header + "".join(row(n,report["scores"][k]) for k,n in names.items())
     days = "".join("<h3>"+day+"</h3><table>"+header+
                    "".join(row(names[k],report["by_day"][k][day]) for k in ("accuracy","balanced"))+
@@ -37,8 +37,8 @@ def render():
     rows = "".join("<tr><th>"+f["start"]+" – "+f["end"]+"</th><td>"+number(f["validation"])+
                    "</td><td>"+pct(f["scores"]["full"]["accuracy"])+"</td></tr>" for f in walk["folds"])
     body = f"""<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BIST · Hibrit yön tahmini</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIST · Hybrid direction forecast</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#f4f5f3;color:#192f34;font:16px/1.55 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}}
 main{{width:min(970px,94%);margin:3% auto}}article,header{{padding:clamp(16px,3vw,36px);border-radius:16px;margin-bottom:14px;background:white}}
@@ -51,31 +51,31 @@ summary{{cursor:pointer;padding:8px 0;font-weight:600;color:#086b64}}details,art
 @media(max-width:630px){{table{{font-size:clamp(10.5px,2.8vw,14px);table-layout:fixed}}th,td{{padding:7px 1px;overflow-wrap:anywhere}}th:first-child{{width:26%}}article{{padding:12px}}}}
 @media print{{body{{font-size:11px;background:white}}main{{width:100%}}article,header{{margin:0;padding:12px}}header{{color:#12353b;background:white}}header p,small{{color:#365c61}}td,th{{padding:4px}}}}
 </style></head>
-<body><main><header><small>BIST &nbsp; / &nbsp; MAKİNE ÖĞRENMESİ &nbsp; · &nbsp; ARALIK 2026</small>
-<h1>Haberler ve fiyatlarla yön tahmini</h1>
-<p>Bir sonraki beş dakikada kapanışın yükselmesini, aynı kalmasını veya düşmesini tahmin eden üç sınıflı model. Türkçe haber duygu puanları, KAP açıklamaları ve bilanço oranları fiyat ve hacimle birlikte kullanıldı.</p></header>
-<article><h2>Yeni iki seanstaki performans</h2>
-<p>16–17 Aralık 2026 · {report["symbols"]} hisse · {number(report["rows"])} tahmin. Sinyallerin tamamı ölçüldü. AL için precision verilen sinyallerin isabetini, recall yükselişlerin yakalanma oranını gösteriyor.</p>
+<body><main><header><small>BIST &nbsp; / &nbsp; MACHINE LEARNING &nbsp; · &nbsp; DECEMBER 2026</small>
+<h1>Predicting stock direction from news and prices</h1>
+<p>The model predicts whether the next five-minute close will rise, stay flat or fall. It combines prices and volume with Turkish news sentiment, KAP disclosures and financial ratios.</p></header>
+<article><h2>Two new trading sessions</h2>
+<p>December 16–17, 2026 · {report["symbols"]} stocks · {number(report["rows"])} predictions. We scored every eligible signal. Buy precision measures how often a buy call was correct. Buy recall measures how many actual rises the model detected.</p>
 <table>{main}</table>
-<p>AL odaklı hibrit <b>{number(hit)} yükselişi</b> yakaladı ve {number(false)} yanlış AL sinyali verdi. %85 doğruluk hedefine ulaşılamadı. İki günlük örnek uzun dönem için yeterli kanıt sunmuyor.</p>
-<details><summary>Günlere göre sonuçlar</summary>{days}</details></article>
-<article><h2>Haberler kararı ne kadar değiştirdi?</h2>
-<p>Hibrit modelin girdilerinde {number(report["coverage"]["sentiment"])} tahmin için son üç günden haber, {number(report["coverage"]["tone"])} tahmin için son yedi günden KAP duyurusu vardı. Eksik kaynaklarda fiyat ve mevcut diğer özellikler kullanıldı.</p>
-<p>Haber puanı kaldırıldığında {number(effects["changed_scores"])} AL olasılığı ve <b>{number(effects["changed_labels"])} sınıf kararı</b> değişti. Haber puanı olmadan doğruluk {pct(effects["without"]["accuracy"])} oldu. Bu kontrol eğitimde öğrenilen ilişkinin nedensel olduğunu göstermez.</p>
-<p>15 Aralık’ta sabitlenen haber arşiviyle ilk doğruluk {pct(first["scores"]["accuracy"]["accuracy"])} oldu. Üstteki tabloda dönem sonrasında alınan haberler yayın saatlerine göre eklendi. Model ağırlıkları ve eşikler aynı kaldı.</p></article>
-<article><h2>TCN + GRU ile ek deney</h2>
-<p>Fiyat serileri nedensel evrişim ve GRU katmanlarından geçti. Haber, KAP ve finansal oranlar doğrudan karar katmanına eklendi. Bu mimari önceki sonuçlar görüldükten sonra denendi.</p>
-<table>{header}{row("TCN + GRU",tcn["scores"]["direct"])}{row("LightGBM ile",tcn["scores"]["accuracy"])}{row("AL odaklı",tcn["scores"]["balanced"])}</table>
-<details><summary>18 Aralık · kısmi seans kontrolü</summary>
-<p>Uygulamadaki 30 sembolün {partial["symbols"]} tanesinde saat 15.00’e kadar {number(partial["rows"])} geçerli tahmin oluştu. Daha dar hisse listesi ve kısmi seans nedeniyle bu sonuç ana teste dahil edilmedi.</p>
-<table>{header}{row("TCN + GRU",partial["scores"]["direct"])}{row("LightGBM ile",partial["scores"]["accuracy"])}{row("AL odaklı",partial["scores"]["balanced"])}</table></details></article>
-<article><h2>Zamana göre doğrulama ve maliyet</h2>
-<p>LightGBM her dönemin öncesindeki verilerle yeniden eğitildi. Bu bölüm hibritin ağaç bileşenini ölçüyor.</p>
-<table><tr><th>Dönem</th><th>Tahmin</th><th>Doğruluk</th></tr>{rows}</table>
-<p>30 seansta AL sonrası bir sonraki çubuğun açılışından kapanışına kadar yapılan varsayımsal işlemlerin toplam getirisi masrafsız {pct(sim["model"][0]["net"])}, alış ve satışta ayrı ayrı 5 baz puan maliyetle {pct(sim["model"][1]["net"])} oldu. Emir gerçekleşmesi ve piyasa etkisi doğrulanmadı.</p>
-<details><summary>Mimari ve sınırlar</summary>
-<p>50 ardışık çubuk üzerinden LightGBM, PatchTST ve Temporal Fusion Transformer tabanlı tek ufuklu sınıflandırıcılar eğitildi. Karar ağırlıkları 2–15 Aralık döneminde seçildi. Hisse evreninde güncel kodlar kullanıldığı için geçmişte kapanan şirketler eksik kalabilir. Örtüşen pencereler bağımsız gözlem sayılmaz.</p>
-<p>Veri kaynakları Yahoo Finance, Google Haberler, KAP ve Hugging Face üzerindeki umarigan/stock_intraday_data arşividir. Araştırma amaçlıdır.</p></details></article>
+<p>The buy-focused hybrid caught <b>{number(hit)} rises</b> and made {number(false)} false buy calls. Accuracy fell short of 85%. Two days cannot establish long-term performance.</p>
+<details><summary>Results by day</summary>{days}</details></article>
+<article><h2>How much did news change the decisions?</h2>
+<p>News from the preceding three days matched {number(report["coverage"]["sentiment"])} predictions. KAP disclosures from the preceding seven days matched {number(report["coverage"]["tone"])}. Other predictions used prices and the available features.</p>
+<p>Removing news changed {number(effects["changed_scores"])} buy probabilities and <b>{number(effects["changed_labels"])} class decisions</b>. Accuracy without news was {pct(effects["without"]["accuracy"])}. This sensitivity check cannot establish causality.</p>
+<p>With the news archive fixed on December 15, initial accuracy was {pct(first["scores"]["accuracy"]["accuracy"])}. The table above adds later-retrieved headlines by publication time, with weights and thresholds held constant.</p></article>
+<article><h2>Additional TCN + GRU experiment</h2>
+<p>Causal convolutions and a GRU processed price sequences. The decision layer also received news, KAP and financial ratios. This experiment followed the first evaluation.</p>
+<table>{header}{row("TCN + GRU",tcn["scores"]["direct"])}{row("With LightGBM",tcn["scores"]["accuracy"])}{row("Buy-focused",tcn["scores"]["balanced"])}</table>
+<details><summary>December 18 · Partial session</summary>
+<p>By 15:00, {partial["symbols"]} of the 30 tracked stocks produced {number(partial["rows"])} valid predictions. We excluded this smaller universe and partial session from the main test.</p>
+<table>{header}{row("TCN + GRU",partial["scores"]["direct"])}{row("With LightGBM",partial["scores"]["accuracy"])}{row("Buy-focused",partial["scores"]["balanced"])}</table></details></article>
+<article><h2>Walk-forward validation and costs</h2>
+<p>We refitted LightGBM before each period using only earlier observations. This section evaluates the tree component of the hybrid.</p>
+<table><tr><th>Period</th><th>Predictions</th><th>Accuracy</th></tr>{rows}</table>
+<p>Over 30 sessions, simulated trades from the next open to the next close after each buy returned {pct(sim["model"][0]["net"])} before costs and {pct(sim["model"][1]["net"])} at 5 bp per side. We did not verify fills or market impact.</p>
+<details><summary>Model design and limitations</summary>
+<p>LightGBM, PatchTST and Temporal Fusion Transformer classifiers used 50 consecutive bars and a single horizon. We selected weights on December 2–15. The current stock list may omit delisted firms. Overlapping windows are dependent.</p>
+<p>Sources include Yahoo Finance, Google News, KAP and the umarigan/stock_intraday_data archive on Hugging Face. For research use.</p></details></article>
 </main></body></html>"""
     (ROOT / "portfolio.html").write_text(body,encoding="utf-8")
 

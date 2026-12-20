@@ -1,6 +1,6 @@
-# BIST mobil uygulaması
+# BIST Portfolio Analysis for Flutter
 
-[Sunucu kurulumu ve model eğitimi](../README.md) tamamlandıktan sonra bu dizinde çalıştırın.
+Complete the [backend and model setup](../README.md) first. Run the following commands from this directory with Flutter 3.41.5.
 
 ```sh
 flutter pub get
@@ -9,6 +9,8 @@ flutter test
 flutter run
 ```
 
-Test ortamı Flutter 3.41.5. Android emülatörü sunucuyu 10.0.2.2 adresinde, diğer yerel hedefler localhost üzerinde 8001 portunda arar. Gerçek cihaz için `--dart-define=API_BASE_URL=https://api.example.org` ile erişilebilir bir adres tanımlayın.
+The Android emulator connects to `10.0.2.2:8001`. Other local targets use `localhost:8001`. On a physical device, supply a reachable server address with `flutter run --dart-define=API_BASE_URL=https://api.example.org`.
 
-Analiz ekranı V4 için arşiv tarihini, 10 seanslık tahmin ufkunu, genel sırayı, Likit-100 sırasını ve model puanını baz puanla gösterir. V4 araştırma amaçlıdır ve otomatik işlem kapalıdır. AL/TUT/SAT filtreleri ve sınıf olasılıkları yalnızca eski sınıflandırıcılarda görünür. API güncellendiğinde web sürümünü de yeniden derleyin.
+The analysis screen shows the archive date, ten-session horizon, overall rank, Liquid-100 rank and model score in basis points. V4 is a research model with automated trading disabled. Only legacy classifiers show buy, hold and sell filters and class probabilities.
+
+Rebuild the web client after updating the API.
