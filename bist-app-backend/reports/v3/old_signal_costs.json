@@ -1,0 +1,32 @@
+{
+  "buy_top_10pct": {
+    "signals": 20640,
+    "direction_hit": 0.5583333333333333,
+    "gross_next_open_to_close_bps": 4.5970940589904785,
+    "net_realistic_bps": -37.69059669882541,
+    "net_realistic_positive_share": 0.15261627906976744,
+    "net_optimistic_bps": -20.568028921173973,
+    "mean_round_trip_cost_bps": 42.287691041977574,
+    "median_price": 10.479999542236328
+  },
+  "buy_top_1pct": {
+    "signals": 2064,
+    "direction_hit": 0.7097868217054264,
+    "gross_next_open_to_close_bps": 15.166935920715332,
+    "net_realistic_bps": -111.4117471285679,
+    "net_realistic_positive_share": 0.01308139534883721,
+    "net_optimistic_bps": -40.59992840849784,
+    "mean_round_trip_cost_bps": 126.5786838162887,
+    "median_price": 0.8600000143051147
+  },
+  "buy_top_0.1pct": {
+    "signals": 207,
+    "direction_hit": 0.8019323671497585,
+    "gross_next_open_to_close_bps": 24.436800003051758,
+    "net_realistic_bps": -135.8071791575286,
+    "net_realistic_positive_share": 0.0,
+    "net_optimistic_bps": -38.41851935736933,
+    "mean_round_trip_cost_bps": 160.2439806855378,
+    "median_price": 0.7099999785423279
+  }
+}

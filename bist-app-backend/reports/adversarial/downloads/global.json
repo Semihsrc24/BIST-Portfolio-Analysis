@@ -1,0 +1,35 @@
+{
+  "scope": "download",
+  "rows": 3161095,
+  "days": 60,
+  "status": "ok",
+  "auc": 0.5170252361892608,
+  "downweighted": 0,
+  "first": "2026-09-25",
+  "last": "2026-12-18",
+  "fold_auc": [
+    0.5059806998174827,
+    0.5166072882844334,
+    0.5284877204658665
+  ],
+  "recent_from": "2026-11-23",
+  "recent_rows": 1037876,
+  "mean_weight": 1.0,
+  "drivers": [
+    "span",
+    "body",
+    "log_volume",
+    "position"
+  ],
+  "quality": {
+    "raw": 3198709,
+    "invalid_time": 0,
+    "duplicate": 0,
+    "conflicting_time": 0,
+    "outside_session": 37420,
+    "invalid_price": 0,
+    "nonpositive_volume": 194,
+    "flagged_moves": 290,
+    "usable": 3161095
+  }
+}

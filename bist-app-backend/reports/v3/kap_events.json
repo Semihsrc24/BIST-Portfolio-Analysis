@@ -1,0 +1,336 @@
+{
+  "source_events": 5825,
+  "grouped_events": 4920,
+  "horizons": {
+    "30m": {
+      "all": {
+        "events": 339,
+        "symbols": 53,
+        "mean_fwd_bps": -0.8387232325418227,
+        "mean_excess_bps": 0.2530717594688266,
+        "median_excess_bps": -0.40054091980644324,
+        "beat_market_rate": 0.49852507374631266,
+        "mean_net_bps": -27.290521873689116,
+        "net_positive_rate": 0.25958702064896755,
+        "mean_cost_bps": 26.451798641147295
+      },
+      "positive_tone": {
+        "events": 162,
+        "symbols": 36,
+        "mean_fwd_bps": -4.30400164099893,
+        "mean_excess_bps": 0.7106208498568053,
+        "median_excess_bps": -3.0595436609094055,
+        "beat_market_rate": 0.47530864197530864,
+        "mean_net_bps": -24.290373219749668,
+        "net_positive_rate": 0.29012345679012347,
+        "mean_cost_bps": 19.986371578750738
+      },
+      "neutral_tone": {
+        "events": 144,
+        "symbols": 42,
+        "mean_fwd_bps": 0.9972345006536293,
+        "mean_excess_bps": 0.6325020787537647,
+        "median_excess_bps": 1.1092777636110933,
+        "beat_market_rate": 0.5208333333333334,
+        "mean_net_bps": -23.95067973312947,
+        "net_positive_rate": 0.2569444444444444,
+        "mean_cost_bps": 24.947914233783095
+      },
+      "negative_tone": {
+        "events": 33,
+        "symbols": 7,
+        "mean_fwd_bps": 8.161191573212914,
+        "mean_excess_bps": -3.6487742593155144,
+        "median_excess_bps": 5.683201469849251,
+        "beat_market_rate": 0.5151515151515151,
+        "mean_net_bps": -56.59238097001581,
+        "net_positive_rate": 0.12121212121212122,
+        "mean_cost_bps": 64.75357254322871
+      },
+      "tone_excess_corr": 0.01654485526512947,
+      "by_period": {
+        "train": {
+          "all": {
+            "events": 148,
+            "symbols": 40,
+            "mean_fwd_bps": 4.119387067685001,
+            "mean_excess_bps": 5.523488049727115,
+            "median_excess_bps": 3.5695593301268733,
+            "beat_market_rate": 0.5405405405405406,
+            "mean_net_bps": -20.11956416050558,
+            "net_positive_rate": 0.2702702702702703,
+            "mean_cost_bps": 24.238951228190576
+          },
+          "positive_tone": {
+            "events": 70,
+            "symbols": 28,
+            "mean_fwd_bps": 7.440403687935844,
+            "mean_excess_bps": 10.789680095858344,
+            "median_excess_bps": 7.153563698829423,
+            "beat_market_rate": 0.5714285714285714,
+            "mean_net_bps": -12.791735630269745,
+            "net_positive_rate": 0.32857142857142857,
+            "mean_cost_bps": 20.23213931820559
+          },
+          "negative_tone": {
+            "events": 12,
+            "symbols": 3,
+            "mean_fwd_bps": -8.772621200458797,
+            "mean_excess_bps": -14.66871870445875,
+            "median_excess_bps": -11.45213419987544,
+            "beat_market_rate": 0.4166666666666667,
+            "mean_net_bps": -72.64504506495663,
+            "net_positive_rate": 0.0,
+            "mean_cost_bps": 63.87242386449783
+          }
+        },
+        "valid": {
+          "all": {
+            "events": 85,
+            "symbols": 26,
+            "mean_fwd_bps": 1.7998600887580591,
+            "mean_excess_bps": 2.4752512357349326,
+            "median_excess_bps": 1.3835703901395566,
+            "beat_market_rate": 0.5058823529411764,
+            "mean_net_bps": -27.67293322052387,
+            "net_positive_rate": 0.29411764705882354,
+            "mean_cost_bps": 29.472793309281926
+          },
+          "positive_tone": {
+            "events": 36,
+            "symbols": 15,
+            "mean_fwd_bps": -3.932324606241988,
+            "mean_excess_bps": 0.7447913352270342,
+            "median_excess_bps": -8.846607358754119,
+            "beat_market_rate": 0.4166666666666667,
+            "mean_net_bps": -22.85105615932887,
+            "net_positive_rate": 0.3333333333333333,
+            "mean_cost_bps": 18.918731553086882
+          },
+          "negative_tone": {
+            "events": 9,
+            "symbols": 4,
+            "mean_fwd_bps": 51.29932817338139,
+            "mean_excess_bps": 37.91263497330085,
+            "median_excess_bps": 16.852127293338174,
+            "beat_market_rate": 0.7777777777777778,
+            "mean_net_bps": -8.805575375745505,
+            "net_positive_rate": 0.2222222222222222,
+            "mean_cost_bps": 60.10490354912691
+          }
+        },
+        "test": {
+          "all": {
+            "events": 106,
+            "symbols": 31,
+            "mean_fwd_bps": -9.87721291880654,
+            "mean_excess_bps": -8.88755905601085,
+            "median_excess_bps": -6.032148033772573,
+            "beat_market_rate": 0.4339622641509434,
+            "mean_net_bps": -36.99615184604959,
+            "net_positive_rate": 0.2169811320754717,
+            "mean_cost_bps": 27.11893892724305
+          },
+          "positive_tone": {
+            "events": 56,
+            "symbols": 20,
+            "mean_fwd_bps": -19.223443538796857,
+            "mean_excess_bps": -11.910169948240268,
+            "median_excess_bps": -8.407764654802204,
+            "beat_market_rate": 0.39285714285714285,
+            "mean_net_bps": -39.58894545972722,
+            "net_positive_rate": 0.21428571428571427,
+            "mean_cost_bps": 20.365501920930367
+          },
+          "negative_tone": {
+            "events": 12,
+            "symbols": 5,
+            "mean_fwd_bps": -7.258598103241734,
+            "mean_excess_bps": -23.799886738634545,
+            "median_excess_bps": -26.387303258022854,
+            "beat_market_rate": 0.4166666666666667,
+            "mean_net_bps": -76.3798210707777,
+            "net_positive_rate": 0.16666666666666666,
+            "mean_cost_bps": 69.12122296753599
+          }
+        },
+        "forward": {
+          "all": {
+            "events": 0
+          },
+          "positive_tone": {
+            "events": 0
+          },
+          "negative_tone": {
+            "events": 0
+          }
+        }
+      }
+    },
+    "60m": {
+      "all": {
+        "events": 311,
+        "symbols": 52,
+        "mean_fwd_bps": -7.710871425768841,
+        "mean_excess_bps": -2.0263391168795075,
+        "median_excess_bps": -1.2306956136625538,
+        "beat_market_rate": 0.48231511254019294,
+        "mean_net_bps": -34.40696112358885,
+        "net_positive_rate": 0.3054662379421222,
+        "mean_cost_bps": 26.69608969782001
+      },
+      "positive_tone": {
+        "events": 149,
+        "symbols": 35,
+        "mean_fwd_bps": -11.783182319443329,
+        "mean_excess_bps": 0.0917709989693686,
+        "median_excess_bps": -1.2306956136625538,
+        "beat_market_rate": 0.48322147651006714,
+        "mean_net_bps": -32.034340792513746,
+        "net_positive_rate": 0.3087248322147651,
+        "mean_cost_bps": 20.251158473070415
+      },
+      "neutral_tone": {
+        "events": 134,
+        "symbols": 40,
+        "mean_fwd_bps": -3.4473739567011985,
+        "mean_excess_bps": -0.5527831378549787,
+        "median_excess_bps": -0.4359118247949356,
+        "beat_market_rate": 0.4925373134328358,
+        "mean_net_bps": -28.782762228503476,
+        "net_positive_rate": 0.3208955223880597,
+        "mean_cost_bps": 25.335388271802277
+      },
+      "negative_tone": {
+        "events": 28,
+        "symbols": 6,
+        "mean_fwd_bps": -6.444240629253321,
+        "mean_excess_bps": -20.349728704406974,
+        "median_excess_bps": -30.975443023879695,
+        "beat_market_rate": 0.42857142857142855,
+        "mean_net_bps": -73.94849974043285,
+        "net_positive_rate": 0.21428571428571427,
+        "mean_cost_bps": 67.50425911117952
+      },
+      "tone_excess_corr": 0.059422623269337775,
+      "by_period": {
+        "train": {
+          "all": {
+            "events": 136,
+            "symbols": 39,
+            "mean_fwd_bps": -5.141876169614085,
+            "mean_excess_bps": 1.551536486381587,
+            "median_excess_bps": 2.530130435179957,
+            "beat_market_rate": 0.5220588235294118,
+            "mean_net_bps": -28.850797277946604,
+            "net_positive_rate": 0.3088235294117647,
+            "mean_cost_bps": 23.70892110833252
+          },
+          "positive_tone": {
+            "events": 65,
+            "symbols": 27,
+            "mean_fwd_bps": -0.20225579133691643,
+            "mean_excess_bps": 11.751087700695622,
+            "median_excess_bps": 5.272208360337944,
+            "beat_market_rate": 0.5538461538461539,
+            "mean_net_bps": -20.711156319289923,
+            "net_positive_rate": 0.3384615384615385,
+            "mean_cost_bps": 20.508900527953006
+          },
+          "negative_tone": {
+            "events": 8,
+            "symbols": 2,
+            "mean_fwd_bps": -16.920161038174175,
+            "mean_excess_bps": -24.715633117947217,
+            "median_excess_bps": -10.9700470645189,
+            "beat_market_rate": 0.5,
+            "mean_net_bps": -83.85851633994287,
+            "net_positive_rate": 0.0,
+            "mean_cost_bps": 66.9383553017687
+          }
+        },
+        "valid": {
+          "all": {
+            "events": 78,
+            "symbols": 24,
+            "mean_fwd_bps": 4.043283971227586,
+            "mean_excess_bps": 2.424989170240978,
+            "median_excess_bps": -1.4922746124735404,
+            "beat_market_rate": 0.47435897435897434,
+            "mean_net_bps": -26.140661931917535,
+            "net_positive_rate": 0.34615384615384615,
+            "mean_cost_bps": 30.183945903145126
+          },
+          "positive_tone": {
+            "events": 33,
+            "symbols": 15,
+            "mean_fwd_bps": -9.813765945065384,
+            "mean_excess_bps": -5.069543172759988,
+            "median_excess_bps": -11.714651738141402,
+            "beat_market_rate": 0.42424242424242425,
+            "mean_net_bps": -28.87836894543347,
+            "net_positive_rate": 0.36363636363636365,
+            "mean_cost_bps": 19.064603000368084
+          },
+          "negative_tone": {
+            "events": 8,
+            "symbols": 3,
+            "mean_fwd_bps": 1.4754526510006583,
+            "mean_excess_bps": -13.073118551841471,
+            "median_excess_bps": -15.515197966020239,
+            "beat_market_rate": 0.375,
+            "mean_net_bps": -64.0854942438191,
+            "net_positive_rate": 0.25,
+            "mean_cost_bps": 65.56094689481975
+          }
+        },
+        "test": {
+          "all": {
+            "events": 97,
+            "symbols": 28,
+            "mean_fwd_bps": -20.764556743323148,
+            "mean_excess_bps": -10.62216064717751,
+            "median_excess_bps": -7.638738723367046,
+            "beat_market_rate": 0.4329896907216495,
+            "mean_net_bps": -48.84417370047244,
+            "net_positive_rate": 0.26804123711340205,
+            "mean_cost_bps": 28.079616957149288
+          },
+          "positive_tone": {
+            "events": 51,
+            "symbols": 19,
+            "mean_fwd_bps": -27.817514960254876,
+            "mean_excess_bps": -11.428468568582355,
+            "median_excess_bps": -7.638738723367046,
+            "beat_market_rate": 0.43137254901960786,
+            "mean_net_bps": -48.5079498457137,
+            "net_positive_rate": 0.23529411764705882,
+            "mean_cost_bps": 20.690434885458817
+          },
+          "negative_tone": {
+            "events": 12,
+            "symbols": 5,
+            "mean_fwd_bps": -4.740089210142074,
+            "mean_excess_bps": -22.290199197090473,
+            "median_excess_bps": -45.40320415774164,
+            "beat_market_rate": 0.4166666666666667,
+            "mean_net_bps": -73.91715900516867,
+            "net_positive_rate": 0.3333333333333333,
+            "mean_cost_bps": 69.17706979502658
+          }
+        },
+        "forward": {
+          "all": {
+            "events": 0
+          },
+          "positive_tone": {
+            "events": 0
+          },
+          "negative_tone": {
+            "events": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "train",
+  "rows": 2139683,
+  "days": 6496,
+  "status": "drift",
+  "auc": 0.8182651743549041,
+  "downweighted": 511160,
+  "first": "2000-06-21",
+  "last": "2026-08-28",
+  "fold_auc": [
+    0.9948649625066089,
+    0.7230025059794205,
+    0.7369280545786828
+  ],
+  "recent_from": "2017-12-29",
+  "recent_rows": 1001214,
+  "mean_weight": 0.8925979733467102,
+  "drivers": [
+    "brent",
+    "brent_sensitivity",
+    "usd",
+    "risk20",
+    "usd_sensitivity",
+    "breadth20",
+    "activity"
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIST · Haber, fiyat ve piyasa koşulları</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f3;color:#142f35;font:16px/1.5 'Segoe UI',sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(950px,95%);margin:32px auto}header,section{border-radius:15px;padding:clamp(14px,3vw,32px);margin-bottom:14px;background:white}
+header{background:#123740;color:white}header p{color:#d4e9ea}small{color:#83e8cc;letter-spacing:.12em;font-weight:600}
+h1{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.1;letter-spacing:-.04em;margin:16px 0}
+h2{font-size:1.32rem;letter-spacing:-.02em;margin:0 0 10px}p{color:#465e61;margin:7px 0;max-width:84ch}
+summary{font-weight:600;color:#076c60;padding:12px 0;cursor:pointer}details{border-top:1px solid #dce9e7}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px}td,th{padding:10px 6px;text-align:right;border-bottom:1px solid #dce9e7}
+th:first-child{text-align:left}th{font-weight:600}tr:first-child{font-size:.88em;color:#4c676c}
+tr:nth-child(even){background:#f3f9f7}b{color:#046957}footer{color:#536569;font-size:.9em;margin:20px}
+@media(max-width:630px){table{table-layout:fixed;font-size:clamp(10px,2.7vw,14px)}th,td{padding:8px 1px;overflow-wrap:anywhere}th:first-child{width:27%}}
+@media print{body{background:white;font-size:12px}header,section{padding:8px;break-inside:avoid}header,header p,small{background:white;color:#142f35}th,td{padding:5px}}
+</style></head><body><main>
+<header><small>BIST &nbsp; / &nbsp; ARAŞTIRMA &nbsp; · &nbsp; ARALIK 2026</small>
+<h1>Küresel haberler fiyat tahminini iyileştirdi mi?</h1>
+<p>CatBoost ve TCN + GRU ile bir sonraki beş dakikalık kapanışın yönünü tahmin ettim. Şirket haberlerini, KAP duyurularını ve finansal oranları fiyat serileriyle birleştirdim. Optuna ile 12 model ayarını karşılaştırdım.</p></header>
+<section><h2>Aynı 24.350 örnekte model karşılaştırması</h2>
+<p>16–17 Aralık · 418 hisse. Yükseliş AL, düşüş SAT, aynı fiyat TUT olarak etiketlendi. Haber puanları, 50 çubukluk fiyat dizisi ve küresel verilerle genel doğruluk <b>%50,64</b> oldu. Önceki hibrit %50,97 elde etti.</p>
+<table><tr><th>Model</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Önceki hibrit</th><td>%50,97</td><td>%45,54</td><td>%45,21</td><td>%45,87</td></tr><tr><th>Önceki AL odaklı</th><td>%48,64</td><td>%53,28</td><td>%75,35</td><td>%41,21</td></tr><tr><th>Küresel verili hibrit</th><td>%50,64</td><td>%42,20</td><td>%38,99</td><td>%46,00</td></tr><tr><th>Yeni AL odaklı</th><td>%48,55</td><td>%52,18</td><td>%71,01</td><td>%41,24</td></tr><tr><th>Fiyat geçişleriyle ek deney</th><td>%50,70</td><td>%39,73</td><td>%34,51</td><td>%46,80</td></tr></table>
+<p>AL recall gerçek yükselişlerin yakalanan payını, precision ise AL kararlarının isabetini gösterir. F1 bu iki oranın harmonik ortalamasıdır. Bu iki gün önceki deneylerde de kullanıldı. %85 hedefine ulaşılamadı.</p></section>
+<section><h2>Daha önce değerlendirilmemiş örnekler</h2>
+<p>18 Aralık saat 15.15’e kadar 3.240 uygun örnek oluştu. Önceki deneyde görülmüş 300 kayıt çıkarıldı. Kalan 2.940 tahmin tek bir kısmi seansa ait.</p>
+<table><tr><th>Model</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Küresel verili hibrit</th><td>%49,39</td><td>%42,31</td><td>%42,00</td><td>%42,63</td></tr><tr><th>AL odaklı</th><td>%47,69</td><td>%50,50</td><td>%69,35</td><td>%39,70</td></tr></table></section>
+<section><h2>Hisse eğilimi ve haber tonu</h2>
+<p>16–17 Aralık’ta, önceki 20 günlük getirisi %5’i aşan hisseler yükseliş, −%5 ve altındakiler düşüş grubunda. Son 72 saatin şirket haberleri kullanıldı. Yükselen payı, sonraki beş dakikada fiyatın gerçekten arttığı örneklerin oranıdır.</p>
+<details open><summary>Yükseliş</summary><table><tr><th>Şirket haberi</th><th>Örnek</th><th>Yükselen payı</th><th>Doğruluk</th></tr><tr><th>Olumlu</th><td>391</td><td>%31,97</td><td>%54,22</td></tr><tr><th>Nötr</th><td>65</td><td>%32,31</td><td>%64,62</td></tr><tr><th>Olumsuz</th><td>0</td><td>—</td><td>—</td></tr><tr><th>Haber yok</th><td>616</td><td>%34,90</td><td>%48,54</td></tr></table></details><details><summary>Yatay</summary><table><tr><th>Şirket haberi</th><th>Örnek</th><th>Yükselen payı</th><th>Doğruluk</th></tr><tr><th>Olumlu</th><td>605</td><td>%34,55</td><td>%45,79</td></tr><tr><th>Nötr</th><td>259</td><td>%32,82</td><td>%45,56</td></tr><tr><th>Olumsuz</th><td>184</td><td>%22,28</td><td>%57,61</td></tr><tr><th>Haber yok</th><td>2.626</td><td>%33,43</td><td>%48,13</td></tr></table></details><details><summary>Düşüş</summary><table><tr><th>Şirket haberi</th><th>Örnek</th><th>Yükselen payı</th><th>Doğruluk</th></tr><tr><th>Olumlu</th><td>4.978</td><td>%31,78</td><td>%49,74</td></tr><tr><th>Nötr</th><td>1.571</td><td>%30,43</td><td>%49,84</td></tr><tr><th>Olumsuz</th><td>634</td><td>%27,76</td><td>%56,31</td></tr><tr><th>Haber yok</th><td>12.377</td><td>%30,28</td><td>%51,53</td></tr></table></details>
+<p>Geçmişi yetersiz hisseler bu gruplara girmedi. Aynı haber ve hisse birden fazla örnekte bulunabilir. Küçük gruplar ve örtüşen pencereler nedeniyle tablodan nedensellik çıkarılamaz.</p></section>
+<section><h2>Girdi gruplarının etkisi</h2>
+<p>Her grubu sırayla eksik değerle değiştirip modeli yeniden eğitmeden aynı iki günü değerlendirdim. Fiyatların türetilmiş diğer göstergeler üzerinden dolaylı etkileri sürebilir.</p>
+<table><tr><th>Kapatılan grup</th><th>Değişen karar</th><th>Yeni doğruluk</th></tr><tr><th>Şirket haberleri</th><td>99</td><td>%50,68</td></tr><tr><th>Küresel ve yerel gündem</th><td>1.461</td><td>%50,99</td></tr><tr><th>Altın ve petrol</th><td>1.570</td><td>%51,10</td></tr><tr><th>Geçmiş eğilim</th><td>542</td><td>%50,71</td></tr></table>
+<p>16–17 Aralık’ta her AL sinyaline eşit pay ayrılan varsayımsal işlem testinde, alış ve satışta ayrı ayrı 5 baz puan maliyetle toplam getiri %-0,94 oldu. Emirlerin gerçekleşmesi doğrulanmadı.</p></section>
+<footer>Yahoo Finance · Google Haberler · KAP · 2023 dakika arşivi · Araştırma amaçlıdır.</footer>
+</main></body></html>

@@ -1,0 +1,44 @@
+{
+  "rows": 255849,
+  "invalid": 11,
+  "conflicting_training_rows": 4416,
+  "repeated_training_rows": 5651,
+  "train": 83365,
+  "validation": 29670,
+  "scores": {
+    "Negatif": {
+      "precision": 0.5208368770199013,
+      "recall": 0.7142523909493819,
+      "f1-score": 0.6024001573873696,
+      "support": 4287.0
+    },
+    "N\u00f6tr": {
+      "precision": 0.5867991244317226,
+      "recall": 0.6747337850919651,
+      "f1-score": 0.6277017291066282,
+      "support": 5165.0
+    },
+    "Pozitif": {
+      "precision": 0.9090298005825678,
+      "recall": 0.8026511029775447,
+      "f1-score": 0.852534804307854,
+      "support": 20218.0
+    },
+    "accuracy": 0.7676103808560836,
+    "macro avg": {
+      "precision": 0.6722219340113972,
+      "recall": 0.7305457596729639,
+      "f1-score": 0.6942122302672841,
+      "support": 29670.0
+    },
+    "weighted avg": {
+      "precision": 0.7968456244574492,
+      "recall": 0.7676103808560836,
+      "f1-score": 0.777253710112962,
+      "support": 29670.0
+    }
+  },
+  "scored": 9574,
+  "symbols": 410,
+  "through": "2025-07-01 18:17:00+03:00"
+}

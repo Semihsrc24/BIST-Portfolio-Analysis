@@ -1,0 +1,466 @@
+{
+  "first": "2026-04-21",
+  "last": "2026-12-04",
+  "uncertainty": {
+    "days": 156,
+    "block": 10,
+    "samples": 4000,
+    "estimates": {
+      "previous": {
+        "accuracy": [
+          0.3643155123662034,
+          0.4325298162357419
+        ],
+        "difference": [
+          0.0,
+          0.0
+        ]
+      },
+      "statements": {
+        "accuracy": [
+          0.3626598244654496,
+          0.42455795897162046
+        ],
+        "difference": [
+          -0.016013743843950833,
+          0.005294383332302978
+        ]
+      },
+      "disclosures": {
+        "accuracy": [
+          0.35707756356003717,
+          0.4302853915371972
+        ],
+        "difference": [
+          -0.018544925086025222,
+          0.004821244652074744
+        ]
+      },
+      "both": {
+        "accuracy": [
+          0.3561395102657491,
+          0.42530444066654094
+        ],
+        "difference": [
+          -0.024462639997466597,
+          0.0031228848632549513
+        ]
+      }
+    }
+  },
+  "coverage": {
+    "report_within_week": {
+      "rows": 696,
+      "correct": {
+        "previous": 261,
+        "statements": 267,
+        "disclosures": 260,
+        "both": 248
+      }
+    },
+    "other_days": {
+      "rows": 5721,
+      "correct": {
+        "previous": 2297,
+        "statements": 2256,
+        "disclosures": 2252,
+        "both": 2242
+      }
+    },
+    "announcement_within_week": {
+      "rows": 3001,
+      "correct": {
+        "previous": 1214,
+        "statements": 1166,
+        "disclosures": 1160,
+        "both": 1140
+      }
+    },
+    "no_recent_announcement": {
+      "rows": 3416,
+      "correct": {
+        "previous": 1344,
+        "statements": 1357,
+        "disclosures": 1352,
+        "both": 1350
+      }
+    }
+  },
+  "months": [
+    {
+      "start": "2026-04-21",
+      "last_target": "2026-04-20",
+      "train_rows": 4350,
+      "financial_rows": 2223,
+      "predictions": 287
+    },
+    {
+      "start": "2026-05-04",
+      "last_target": "2026-04-30",
+      "train_rows": 4833,
+      "financial_rows": 2706,
+      "predictions": 656
+    },
+    {
+      "start": "2026-06-01",
+      "last_target": "2026-05-26",
+      "train_rows": 5937,
+      "financial_rows": 3810,
+      "predictions": 902
+    },
+    {
+      "start": "2026-07-01",
+      "last_target": "2026-06-30",
+      "train_rows": 7449,
+      "financial_rows": 5322,
+      "predictions": 902
+    },
+    {
+      "start": "2026-08-03",
+      "last_target": "2026-07-31",
+      "train_rows": 8967,
+      "financial_rows": 6840,
+      "predictions": 861
+    },
+    {
+      "start": "2026-09-01",
+      "last_target": "2026-08-31",
+      "train_rows": 10416,
+      "financial_rows": 8289,
+      "predictions": 902
+    },
+    {
+      "start": "2026-10-01",
+      "last_target": "2026-09-30",
+      "train_rows": 11934,
+      "financial_rows": 9807,
+      "predictions": 871
+    },
+    {
+      "start": "2026-11-02",
+      "last_target": "2026-10-30",
+      "train_rows": 13393,
+      "financial_rows": 11266,
+      "predictions": 870
+    },
+    {
+      "start": "2026-12-01",
+      "last_target": "2026-11-30",
+      "train_rows": 14851,
+      "financial_rows": 12724,
+      "predictions": 166
+    }
+  ],
+  "with_financials": 6417,
+  "with_disclosures": 5751,
+  "changed": 935,
+  "hold_accuracy": 0.369019791179679,
+  "previous": {
+    "all": {
+      "rows": 6417,
+      "correct": 2558,
+      "accuracy": 0.39862864266791337,
+      "macro_f1": 0.39651958087323097,
+      "log_loss": 1.0844343672106895,
+      "confusion_matrix": [
+        [
+          881,
+          737,
+          764
+        ],
+        [
+          603,
+          987,
+          778
+        ],
+        [
+          503,
+          474,
+          690
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.575095826528087
+    },
+    "watchlist": {
+      "rows": 4545,
+      "correct": 1725,
+      "accuracy": 0.3795379537953795,
+      "macro_f1": 0.3752192687162543,
+      "log_loss": 1.0941274612400251,
+      "confusion_matrix": [
+        [
+          442,
+          566,
+          594
+        ],
+        [
+          366,
+          741,
+          653
+        ],
+        [
+          272,
+          369,
+          542
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.5554629552558228
+    },
+    "control": {
+      "rows": 1872,
+      "correct": 833,
+      "accuracy": 0.44497863247863245,
+      "macro_f1": 0.42505277826816273,
+      "log_loss": 1.0609006533413885,
+      "confusion_matrix": [
+        [
+          439,
+          171,
+          170
+        ],
+        [
+          237,
+          246,
+          125
+        ],
+        [
+          231,
+          105,
+          148
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.6041792835756992
+    }
+  },
+  "statements": {
+    "all": {
+      "rows": 6417,
+      "correct": 2523,
+      "accuracy": 0.39317438055165965,
+      "macro_f1": 0.3889773068650584,
+      "log_loss": 1.0861367891539178,
+      "confusion_matrix": [
+        [
+          944,
+          753,
+          685
+        ],
+        [
+          700,
+          975,
+          693
+        ],
+        [
+          605,
+          458,
+          604
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.5695581822160519
+    },
+    "watchlist": {
+      "rows": 4545,
+      "correct": 1667,
+      "accuracy": 0.3667766776677668,
+      "macro_f1": 0.3643151867602527,
+      "log_loss": 1.0968356648003754,
+      "confusion_matrix": [
+        [
+          536,
+          535,
+          531
+        ],
+        [
+          510,
+          678,
+          572
+        ],
+        [
+          391,
+          339,
+          453
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.5507377483267479
+    },
+    "control": {
+      "rows": 1872,
+      "correct": 856,
+      "accuracy": 0.45726495726495725,
+      "macro_f1": 0.440897271834567,
+      "log_loss": 1.0601611535699698,
+      "confusion_matrix": [
+        [
+          408,
+          218,
+          154
+        ],
+        [
+          190,
+          297,
+          121
+        ],
+        [
+          214,
+          119,
+          151
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.6022876182876521
+    }
+  },
+  "disclosures": {
+    "all": {
+      "rows": 6417,
+      "correct": 2512,
+      "accuracy": 0.39146018388655135,
+      "macro_f1": 0.3887947465154709,
+      "log_loss": 1.087055260888312,
+      "confusion_matrix": [
+        [
+          996,
+          640,
+          746
+        ],
+        [
+          753,
+          855,
+          760
+        ],
+        [
+          591,
+          415,
+          661
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.5706703672207086
+    },
+    "watchlist": {
+      "rows": 4545,
+      "correct": 1680,
+      "accuracy": 0.3696369636963696,
+      "macro_f1": 0.36903075793928797,
+      "log_loss": 1.0979233158453885,
+      "confusion_matrix": [
+        [
+          533,
+          482,
+          587
+        ],
+        [
+          493,
+          625,
+          642
+        ],
+        [
+          342,
+          319,
+          522
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.550792792048691
+    },
+    "control": {
+      "rows": 1872,
+      "correct": 832,
+      "accuracy": 0.4444444444444444,
+      "macro_f1": 0.41955770763989947,
+      "log_loss": 1.0606688774588715,
+      "confusion_matrix": [
+        [
+          463,
+          158,
+          159
+        ],
+        [
+          260,
+          230,
+          118
+        ],
+        [
+          249,
+          96,
+          139
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.6024172214750071
+    }
+  },
+  "both": {
+    "all": {
+      "rows": 6417,
+      "correct": 2490,
+      "accuracy": 0.38803179055633474,
+      "macro_f1": 0.3834842063251898,
+      "log_loss": 1.0885564174934335,
+      "confusion_matrix": [
+        [
+          1016,
+          674,
+          692
+        ],
+        [
+          794,
+          881,
+          693
+        ],
+        [
+          661,
+          413,
+          593
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.5669469690090637
+    },
+    "watchlist": {
+      "rows": 4545,
+      "correct": 1640,
+      "accuracy": 0.36083608360836084,
+      "macro_f1": 0.35929825574362334,
+      "log_loss": 1.1002948000356767,
+      "confusion_matrix": [
+        [
+          591,
+          468,
+          543
+        ],
+        [
+          580,
+          603,
+          577
+        ],
+        [
+          438,
+          299,
+          446
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.5479347862289555
+    },
+    "control": {
+      "rows": 1872,
+      "correct": 850,
+      "accuracy": 0.45405982905982906,
+      "macro_f1": 0.4356048603073413,
+      "log_loss": 1.060056979109622,
+      "confusion_matrix": [
+        [
+          425,
+          206,
+          149
+        ],
+        [
+          214,
+          278,
+          116
+        ],
+        [
+          223,
+          114,
+          147
+        ]
+      ],
+      "roc_auc_ovr_macro": 0.6012547622435322
+    }
+  }
+}

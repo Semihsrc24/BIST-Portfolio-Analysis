@@ -1,0 +1,13 @@
+{
+  "scope": "download",
+  "rows": 610,
+  "days": 3,
+  "status": "insufficient_history",
+  "auc": null,
+  "downweighted": 0,
+  "first": "2026-12-15",
+  "last": "2026-12-17",
+  "quality": {
+    "rows": 610
+  }
+}

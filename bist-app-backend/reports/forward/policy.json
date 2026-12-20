@@ -1,0 +1,127 @@
+{
+  "train": 683317,
+  "validation": 119016,
+  "valid_from": "2026-12-02",
+  "valid_to": "2026-12-15",
+  "sha256": {
+    "extended.txt": "6409f2eb92455bac1322fd78db0ac8f61aa5924679ce08173c587659852c12f4",
+    "full.txt": "1bbc565ffaabb2a65d684c7393f92698be7ef8b93d1186ad442cdb3cc8659418",
+    "fusion.safetensors": "b7f38f49891b5e53dd2023317d789c8bae89712638315260c3c35fbf1f3b51e2",
+    "patch.safetensors": "7a2638620d3d4e6bc56f6ebcf3c1b54b408f6a9e26c96acb4b1016f09f1c6c04",
+    "tech.txt": "8052ecfd9ea884791ad280110f272b4f79a905c2289ba10ccad4fee6783a2e7a"
+  },
+  "choices": {
+    "accuracy": {
+      "name": "mix",
+      "weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "validation": {
+        "rows": 119016,
+        "correct": 58967,
+        "accuracy": 0.4954543926866976,
+        "macro_f1": 0.4851120051802799,
+        "classes": {
+          "SAT": {
+            "precision": 0.46547666061132614,
+            "recall": 0.6497541399307623,
+            "f1": 0.5423906641142688,
+            "actual": 45351,
+            "predicted": 63305
+          },
+          "TUT": {
+            "precision": 0.6273900701622838,
+            "recall": 0.3613201727328809,
+            "f1": 0.4585543442093519,
+            "actual": 32420,
+            "predicted": 18671
+          },
+          "AL": {
+            "precision": 0.48018358531317495,
+            "recall": 0.4312280276397139,
+            "f1": 0.45439100721721914,
+            "actual": 41245,
+            "predicted": 37040
+          }
+        },
+        "confusion_matrix": [
+          [
+            29467,
+            4935,
+            10949
+          ],
+          [
+            12401,
+            11714,
+            8305
+          ],
+          [
+            21437,
+            2022,
+            17786
+          ]
+        ]
+      },
+      "score": 0.4769605609976227,
+      "eligible": false
+    },
+    "balanced": {
+      "name": "context",
+      "weights": [
+        0.85,
+        1.0,
+        1.2
+      ],
+      "validation": {
+        "rows": 119016,
+        "correct": 57105,
+        "accuracy": 0.4798094373865699,
+        "macro_f1": 0.46586112142379027,
+        "classes": {
+          "SAT": {
+            "precision": 0.4991326973113617,
+            "recall": 0.3045577826288285,
+            "f1": 0.3782917710858223,
+            "actual": 45351,
+            "predicted": 27672
+          },
+          "TUT": {
+            "precision": 0.6070462038084928,
+            "recall": 0.3805367057371993,
+            "f1": 0.46781563430218226,
+            "actual": 32420,
+            "predicted": 20323
+          },
+          "AL": {
+            "precision": 0.435871080384675,
+            "recall": 0.7505394593284035,
+            "f1": 0.5514759588833663,
+            "actual": 41245,
+            "predicted": 71021
+          }
+        },
+        "confusion_matrix": [
+          [
+            13812,
+            5886,
+            25653
+          ],
+          [
+            5671,
+            12337,
+            14412
+          ],
+          [
+            8189,
+            2100,
+            30956
+          ]
+        ]
+      },
+      "score": 0.5056863827927326,
+      "eligible": true
+    }
+  }
+}

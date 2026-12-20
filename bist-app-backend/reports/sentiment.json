@@ -1,0 +1,13 @@
+{
+  "training": 84294,
+  "validation": 29603,
+  "features": 50000,
+  "labels": [
+    "Negatif",
+    "N\u00f6tr",
+    "Pozitif"
+  ],
+  "accuracy": 0.768064047562747,
+  "macro_f1": 0.6934591963431279,
+  "majority_accuracy": 0.6820930311117116
+}

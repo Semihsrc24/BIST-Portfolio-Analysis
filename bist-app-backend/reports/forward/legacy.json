@@ -1,0 +1,13 @@
+{
+  "raw": 3177810,
+  "first": "2023-04-05 16:30:00+03:00",
+  "last": "2023-05-24 17:59:00+03:00",
+  "duplicates": 4,
+  "conflicts": 33513,
+  "incomplete": 334724,
+  "days": 32,
+  "accepted": 434,
+  "symbols": 492,
+  "used": 161,
+  "labels": 36192
+}

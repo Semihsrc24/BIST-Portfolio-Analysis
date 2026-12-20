@@ -1,0 +1,334 @@
+{
+  "months": [
+    {
+      "train_rows": 226241,
+      "through": "2026-04-20",
+      "start": "2026-04-21",
+      "forecasts": 287
+    },
+    {
+      "train_rows": 226724,
+      "through": "2026-04-30",
+      "start": "2026-05-04",
+      "forecasts": 656
+    },
+    {
+      "train_rows": 227828,
+      "through": "2026-05-26",
+      "start": "2026-06-01",
+      "forecasts": 902
+    },
+    {
+      "train_rows": 229340,
+      "through": "2026-06-30",
+      "start": "2026-07-01",
+      "forecasts": 902
+    },
+    {
+      "train_rows": 230858,
+      "through": "2026-07-31",
+      "start": "2026-08-03",
+      "forecasts": 861
+    },
+    {
+      "train_rows": 232307,
+      "through": "2026-08-31",
+      "start": "2026-09-01",
+      "forecasts": 902
+    },
+    {
+      "train_rows": 233825,
+      "through": "2026-09-30",
+      "start": "2026-10-01",
+      "forecasts": 871
+    },
+    {
+      "train_rows": 235284,
+      "through": "2026-10-30",
+      "start": "2026-11-02",
+      "forecasts": 870
+    },
+    {
+      "train_rows": 236742,
+      "through": "2026-11-30",
+      "start": "2026-12-01",
+      "forecasts": 166
+    }
+  ],
+  "monthly": {
+    "all": {
+      "rows": 6417,
+      "technical": {
+        "accuracy": 0.3777466105656849,
+        "macro_f1": 0.35102510271195525,
+        "log_loss": 1.0932630806056052,
+        "confusion_matrix": [
+          [
+            292,
+            1059,
+            1031
+          ],
+          [
+            160,
+            1279,
+            929
+          ],
+          [
+            159,
+            655,
+            853
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5761189523838111
+      },
+      "hybrid": {
+        "accuracy": 0.3788374629889356,
+        "macro_f1": 0.3517277305086641,
+        "log_loss": 1.0931696559083652,
+        "confusion_matrix": [
+          [
+            291,
+            1067,
+            1024
+          ],
+          [
+            158,
+            1288,
+            922
+          ],
+          [
+            159,
+            656,
+            852
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5761903786335033
+      },
+      "correct": 2431
+    },
+    "watchlist": {
+      "rows": 4545,
+      "technical": {
+        "accuracy": 0.3705170517051705,
+        "macro_f1": 0.3232974511536814,
+        "log_loss": 1.101459266583178,
+        "confusion_matrix": [
+          [
+            98,
+            801,
+            703
+          ],
+          [
+            69,
+            960,
+            731
+          ],
+          [
+            40,
+            517,
+            626
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5563303039931151
+      },
+      "hybrid": {
+        "accuracy": 0.3716171617161716,
+        "macro_f1": 0.32406852104590517,
+        "log_loss": 1.101337369911601,
+        "confusion_matrix": [
+          [
+            98,
+            808,
+            696
+          ],
+          [
+            68,
+            966,
+            726
+          ],
+          [
+            40,
+            518,
+            625
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5563722636914914
+      },
+      "correct": 1689
+    }
+  },
+  "adapted": {
+    "all": {
+      "rows": 6417,
+      "technical": {
+        "accuracy": 0.3975377902446626,
+        "macro_f1": 0.3955636172834535,
+        "log_loss": 1.0845657453076303,
+        "confusion_matrix": [
+          [
+            881,
+            734,
+            767
+          ],
+          [
+            605,
+            978,
+            785
+          ],
+          [
+            505,
+            470,
+            692
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5750499094172927
+      },
+      "hybrid": {
+        "accuracy": 0.39862864266791337,
+        "macro_f1": 0.39651958087323097,
+        "log_loss": 1.0844343672106895,
+        "confusion_matrix": [
+          [
+            881,
+            737,
+            764
+          ],
+          [
+            603,
+            987,
+            778
+          ],
+          [
+            503,
+            474,
+            690
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.575095826528087
+      },
+      "correct": 2558
+    },
+    "watchlist": {
+      "rows": 4545,
+      "technical": {
+        "accuracy": 0.37843784378437845,
+        "macro_f1": 0.374319628075704,
+        "log_loss": 1.0942997161365058,
+        "confusion_matrix": [
+          [
+            442,
+            563,
+            597
+          ],
+          [
+            367,
+            734,
+            659
+          ],
+          [
+            274,
+            365,
+            544
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5554518718063953
+      },
+      "hybrid": {
+        "accuracy": 0.3795379537953795,
+        "macro_f1": 0.3752192687162543,
+        "log_loss": 1.0941274612400254,
+        "confusion_matrix": [
+          [
+            442,
+            566,
+            594
+          ],
+          [
+            366,
+            741,
+            653
+          ],
+          [
+            272,
+            369,
+            542
+          ]
+        ],
+        "roc_auc_ovr_macro": 0.5554629552558228
+      },
+      "correct": 1725
+    }
+  },
+  "training_symbols": [
+    "AEFES.IS",
+    "AGHOL.IS",
+    "AKBNK.IS",
+    "AKSA.IS",
+    "AKSEN.IS",
+    "ALARK.IS",
+    "ALBRK.IS",
+    "ANHYT.IS",
+    "ASELS.IS",
+    "ASTOR.IS",
+    "AYGAZ.IS",
+    "BERA.IS",
+    "BIMAS.IS",
+    "BRSAN.IS",
+    "BRYAT.IS",
+    "BUCIM.IS",
+    "CCOLA.IS",
+    "CIMSA.IS",
+    "DOAS.IS",
+    "DOHOL.IS",
+    "ECILC.IS",
+    "EKGYO.IS",
+    "ENJSA.IS",
+    "ENKAI.IS",
+    "EREGL.IS",
+    "EUPWR.IS",
+    "FROTO.IS",
+    "GARAN.IS",
+    "GENIL.IS",
+    "GESAN.IS",
+    "GOLTS.IS",
+    "GUBRF.IS",
+    "HALKB.IS",
+    "HEKTS.IS",
+    "ISCTR.IS",
+    "ISMEN.IS",
+    "KARSN.IS",
+    "KCAER.IS",
+    "KCHOL.IS",
+    "KONTR.IS",
+    "KRDMD.IS",
+    "MAVI.IS",
+    "MGROS.IS",
+    "MPARK.IS",
+    "ODAS.IS",
+    "OTKAR.IS",
+    "OYAKC.IS",
+    "PENTA.IS",
+    "PETKM.IS",
+    "SASA.IS",
+    "SELEC.IS",
+    "SISE.IS",
+    "SKBNK.IS",
+    "SOKM.IS",
+    "TAVHL.IS",
+    "TCELL.IS",
+    "THYAO.IS",
+    "TKFEN.IS",
+    "TSKB.IS",
+    "TTKOM.IS",
+    "TTRAK.IS",
+    "TUPRS.IS",
+    "TURSG.IS",
+    "ULKER.IS",
+    "VAKBN.IS",
+    "VESBE.IS",
+    "VESTL.IS",
+    "YATAS.IS",
+    "YKBNK.IS",
+    "ZOREN.IS"
+  ]
+}

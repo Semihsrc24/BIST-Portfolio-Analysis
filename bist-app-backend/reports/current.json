@@ -1,0 +1,33 @@
+{
+  "requested": 88,
+  "stocks": 88,
+  "first": "2011-01-03",
+  "latest": "2026-12-14",
+  "on_latest": 88,
+  "absent": [],
+  "stale": {},
+  "original_end": "2026-04-20",
+  "added_after_original": 3794,
+  "watchlist_rows": 117326,
+  "watchlist_on_latest": 30,
+  "audit": {
+    "input_rows": 319401,
+    "invalid_key": 0,
+    "duplicates": 0,
+    "conflicting_rows": 0,
+    "non_finite": 0,
+    "invalid_ohlcv": 17,
+    "retired_code": 0,
+    "zero_volume_with_range": 162,
+    "zero_volume": 6488,
+    "clean_rows": 312896
+  },
+  "macro": {
+    "bist": "2026-12-14",
+    "usd": "2026-12-14",
+    "gold": "2026-12-14",
+    "brent": "2026-12-14",
+    "vix": "2026-12-14"
+  },
+  "fetched_at": "2026-12-14T19:38:24.078858+03:00"
+}

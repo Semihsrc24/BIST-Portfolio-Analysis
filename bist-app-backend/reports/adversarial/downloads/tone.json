@@ -1,0 +1,26 @@
+{
+  "scope": "download",
+  "rows": 9574,
+  "days": 1163,
+  "status": "ok",
+  "auc": 0.5149082712497468,
+  "downweighted": 0,
+  "first": "2021-01-04",
+  "last": "2025-07-01",
+  "fold_auc": [
+    0.5067398051936591,
+    0.5230526749370032,
+    0.514932333618578
+  ],
+  "recent_from": "2023-12-29",
+  "recent_rows": 3003,
+  "mean_weight": 1.0,
+  "drivers": [
+    "pos",
+    "neg",
+    "neutral"
+  ],
+  "quality": {
+    "rows": 9574
+  }
+}

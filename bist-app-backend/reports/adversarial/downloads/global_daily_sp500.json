@@ -1,0 +1,26 @@
+{
+  "scope": "download",
+  "rows": 6781,
+  "days": 6781,
+  "status": "ok",
+  "auc": 0.4181827415939002,
+  "downweighted": 0,
+  "first": "2000-01-03",
+  "last": "2026-12-17",
+  "fold_auc": [
+    0.3810964394276753,
+    0.4621474674331458,
+    0.41130431792087957
+  ],
+  "recent_from": "2017-12-19",
+  "recent_rows": 2261,
+  "mean_weight": 1.0,
+  "drivers": [
+    "risk",
+    "magnitude",
+    "change"
+  ],
+  "quality": {
+    "rows": 6781
+  }
+}

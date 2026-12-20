@@ -1,0 +1,866 @@
+{
+  "changes": {
+    "AKBYO": {
+      "date": "2012-08-01",
+      "to": "EGLYO"
+    },
+    "AKFIN": {
+      "date": "2003-01-02",
+      "to": "GARFA"
+    },
+    "AKGUV": {
+      "date": "2020-08-04",
+      "to": "AKYHO"
+    },
+    "AKYO": {
+      "date": "2011-01-03",
+      "to": "AKBYO"
+    },
+    "ALMAD": {
+      "date": "2025-04-02",
+      "to": "RUZYE"
+    },
+    "ALRSA": {
+      "date": "2000-01-04",
+      "to": "ALCAR"
+    },
+    "ALTIN": {
+      "date": "2014-05-02",
+      "to": "BOYP"
+    },
+    "ALYAG": {
+      "date": "2020-09-01",
+      "to": "ALMAD"
+    },
+    "ANSA": {
+      "date": "2017-06-01",
+      "to": "MARKA"
+    },
+    "ARMDA": {
+      "date": "2023-06-01",
+      "to": "INGRM"
+    },
+    "ASYO": {
+      "date": "2012-11-01",
+      "to": "ARTI"
+    },
+    "ATAYO": {
+      "date": "2012-11-01",
+      "to": "ATAGY"
+    },
+    "ATSYO": {
+      "date": "2012-08-01",
+      "to": "ATSYH"
+    },
+    "AUKAK": {
+      "date": "2024-03-01",
+      "to": "TPKGY"
+    },
+    "AUODK": {
+      "date": "2025-02-03",
+      "to": "NPJET"
+    },
+    "AVISA": {
+      "date": "2021-08-02",
+      "to": "AGESA"
+    },
+    "AVIVA": {
+      "date": "2015-10-01",
+      "to": "UNICO"
+    },
+    "AVRSY": {
+      "date": "2010-11-01",
+      "to": "AVGYO"
+    },
+    "BAYMD": {
+      "date": "2011-06-01",
+      "to": "IHMAD"
+    },
+    "BAYRD": {
+      "date": "2015-01-02",
+      "to": "AVHOL"
+    },
+    "BEKO": {
+      "date": "2009-01-02",
+      "to": "GRUND"
+    },
+    "BISAS": {
+      "date": "2018-04-02",
+      "to": "RALYH"
+    },
+    "BMELK": {
+      "date": "2020-12-01",
+      "to": "PAMEL"
+    },
+    "BROVA": {
+      "date": "2013-12-02",
+      "to": "YYAPI"
+    },
+    "BSKYO": {
+      "date": "2011-09-02",
+      "to": "GLRYH"
+    },
+    "BSPRO": {
+      "date": "2006-01-02",
+      "to": "BSHEV"
+    },
+    "BUMYO": {
+      "date": "2011-07-01",
+      "to": "COSMO"
+    },
+    "CARSI": {
+      "date": "2005-01-03",
+      "to": "BOYNR"
+    },
+    "CEYLN": {
+      "date": "2013-03-01",
+      "to": "KERVN"
+    },
+    "COMDO": {
+      "date": "2018-05-02",
+      "to": "DOKTA"
+    },
+    "COMUN": {
+      "date": "2005-01-03",
+      "to": "AVIVA"
+    },
+    "DAGHL": {
+      "date": "2025-09-01",
+      "to": "TRHOL"
+    },
+    "DERAS": {
+      "date": "2021-04-01",
+      "to": "DERHL"
+    },
+    "DGKLB": {
+      "date": "2022-01-03",
+      "to": "DGNMO"
+    },
+    "DISBA": {
+      "date": "2006-01-02",
+      "to": "FORTS"
+    },
+    "DJIST": {
+      "date": "2024-04-19",
+      "to": "QTEMZ"
+    },
+    "DMRYO": {
+      "date": "2003-01-02",
+      "to": "DNZYO"
+    },
+    "DNZYO": {
+      "date": "2014-01-02",
+      "to": "DZGYO"
+    },
+    "DOBUR": {
+      "date": "2025-11-03",
+      "to": "BIGTK"
+    },
+    "DOKTS": {
+      "date": "2009-01-02",
+      "to": "COMDO"
+    },
+    "DUROF": {
+      "date": "2006-01-02",
+      "to": "DURDO"
+    },
+    "ECBYO": {
+      "date": "2018-06-01",
+      "to": "MTRYO"
+    },
+    "EFORC": {
+      "date": "2025-11-03",
+      "to": "EFOR"
+    },
+    "EGLYO": {
+      "date": "2018-04-02",
+      "to": "EGCEY"
+    },
+    "EMBYO": {
+      "date": "2014-06-02",
+      "to": "EUYO"
+    },
+    "EUROM": {
+      "date": "2014-08-01",
+      "to": "EUHOL"
+    },
+    "EURYO": {
+      "date": "2008-01-02",
+      "to": "EMBYO"
+    },
+    "EVNYO": {
+      "date": "2011-06-01",
+      "to": "HDHOL"
+    },
+    "EVREN": {
+      "date": "2006-01-02",
+      "to": "EGCYO"
+    },
+    "FACFA": {
+      "date": "2008-01-02",
+      "to": "CRDFA"
+    },
+    "FFKRL": {
+      "date": "2018-05-02",
+      "to": "QNBFL"
+    },
+    "FINBN": {
+      "date": "2018-02-01",
+      "to": "QNBFB"
+    },
+    "FONFK": {
+      "date": "2015-11-02",
+      "to": "FONSY"
+    },
+    "FONSY": {
+      "date": "2016-06-01",
+      "to": "UFUK"
+    },
+    "FPREP": {
+      "date": "2022-06-01",
+      "to": "RPFGY"
+    },
+    "GDKGS": {
+      "date": "2018-06-01",
+      "to": "HUBVC"
+    },
+    "GDKYO": {
+      "date": "2014-10-01",
+      "to": "GYHOL"
+    },
+    "GLBYO": {
+      "date": "2005-01-03",
+      "to": "PERYO"
+    },
+    "GLMDE": {
+      "date": "2005-01-03",
+      "to": "GLYHO"
+    },
+    "GLOBL": {
+      "date": "2000-01-04",
+      "to": "GLBYO"
+    },
+    "GNTRA": {
+      "date": "2012-07-02",
+      "to": "MMCAS"
+    },
+    "GOZFN": {
+      "date": "2011-08-01",
+      "to": "GOZDE"
+    },
+    "GRGYO": {
+      "date": "2008-01-02",
+      "to": "DGGYO"
+    },
+    "GRTRK": {
+      "date": "2024-10-01",
+      "to": "GRTHO"
+    },
+    "GUSGR": {
+      "date": "2020-09-01",
+      "to": "TURSG"
+    },
+    "GYHOL": {
+      "date": "2020-10-01",
+      "to": "INVEO"
+    },
+    "HDFYO": {
+      "date": "2011-09-02",
+      "to": "KPHOL"
+    },
+    "HDHOL": {
+      "date": "2012-07-02",
+      "to": "LTHOL"
+    },
+    "HLKSG": {
+      "date": "2001-01-02",
+      "to": "YKSGR"
+    },
+    "IBTYO": {
+      "date": "2012-08-01",
+      "to": "ANSA"
+    },
+    "ICGYH": {
+      "date": "2014-02-03",
+      "to": "GENYH"
+    },
+    "IDAS": {
+      "date": "2016-10-03",
+      "to": "DMISH"
+    },
+    "IDEAS": {
+      "date": "2024-03-01",
+      "to": "SKYLP"
+    },
+    "IHGYO": {
+      "date": "2008-01-02",
+      "to": "YYGYO"
+    },
+    "IHMAD": {
+      "date": "2017-05-02",
+      "to": "IHLGM"
+    },
+    "INFYO": {
+      "date": "2012-06-01",
+      "to": "YESIL"
+    },
+    "IPBIR": {
+      "date": "2026-12-01",
+      "to": "IPMBL"
+    },
+    "IPEKE": {
+      "date": "2025-11-24",
+      "to": "TRENJ"
+    },
+    "IPMAT": {
+      "date": "2011-07-01",
+      "to": "IPEKE"
+    },
+    "ISAMB": {
+      "date": "2010-11-01",
+      "to": "ISYHO"
+    },
+    "ISDJE": {
+      "date": "2012-12-21",
+      "to": "ISY30"
+    },
+    "ISGEN": {
+      "date": "2004-01-02",
+      "to": "ISFIN"
+    },
+    "ISIGT": {
+      "date": "2013-02-19",
+      "to": "ISUVT"
+    },
+    "ISTMP": {
+      "date": "2000-01-04",
+      "to": "FMIZP"
+    },
+    "ITTFH": {
+      "date": "2023-11-01",
+      "to": "LRSHO"
+    },
+    "IZTAR": {
+      "date": "2022-05-05",
+      "to": "IZINV"
+    },
+    "KARKM": {
+      "date": "2013-08-01",
+      "to": "CLKHO"
+    },
+    "KARSU": {
+      "date": "2012-08-01",
+      "to": "KRSAN"
+    },
+    "KARYE": {
+      "date": "2025-05-02",
+      "to": "A1YEN"
+    },
+    "KAVOR": {
+      "date": "2000-01-04",
+      "to": "KAVPA"
+    },
+    "KERVT": {
+      "date": "2025-06-02",
+      "to": "BESLR"
+    },
+    "KLBMO": {
+      "date": "2013-11-01",
+      "to": "DGKLB"
+    },
+    "KOMHL": {
+      "date": "2017-07-03",
+      "to": "BERA"
+    },
+    "KOZAA": {
+      "date": "2025-11-24",
+      "to": "TRMET"
+    },
+    "KOZAD": {
+      "date": "2009-01-02",
+      "to": "KOZAA"
+    },
+    "KOZAL": {
+      "date": "2025-11-24",
+      "to": "TRALT"
+    },
+    "KRDMR": {
+      "date": "2000-01-04",
+      "to": "KRDMD"
+    },
+    "KRSAN": {
+      "date": "2020-04-01",
+      "to": "CASA"
+    },
+    "LTHOL": {
+      "date": "2014-02-03",
+      "to": "GNPWR"
+    },
+    "MAREN": {
+      "date": "2021-11-01",
+      "to": "MAGEN"
+    },
+    "MARKA": {
+      "date": "2026-09-01",
+      "to": "USHOL"
+    },
+    "MATAS": {
+      "date": "2013-11-01",
+      "to": "AKSEL"
+    },
+    "MCTAS": {
+      "date": "2018-12-03",
+      "to": "IDEAS"
+    },
+    "METUR": {
+      "date": "2025-10-01",
+      "to": "BLUME"
+    },
+    "METYO": {
+      "date": "2012-01-02",
+      "to": "METAL"
+    },
+    "MILYT": {
+      "date": "2005-01-03",
+      "to": "DGZTE"
+    },
+    "MIPAZ": {
+      "date": "2024-08-01",
+      "to": "LYDHO"
+    },
+    "MMART": {
+      "date": "2009-01-02",
+      "to": "MARTI"
+    },
+    "MRBYO": {
+      "date": "2012-06-01",
+      "to": "GDKGS"
+    },
+    "MRDIN": {
+      "date": "2020-06-01",
+      "to": "OYAKC"
+    },
+    "MTEKS": {
+      "date": "2012-03-01",
+      "to": "IEYHO"
+    },
+    "MUTGG": {
+      "date": "2015-06-01",
+      "to": "TURGG"
+    },
+    "MYZYO": {
+      "date": "2013-05-02",
+      "to": "ICGYH"
+    },
+    "MZBYO": {
+      "date": "2011-02-01",
+      "to": "AVTUR"
+    },
+    "NFIST": {
+      "date": "2012-05-02",
+      "to": "GMSTR"
+    },
+    "NIGDE": {
+      "date": "2004-01-02",
+      "to": "OYSAC"
+    },
+    "OKANT": {
+      "date": "2010-11-01",
+      "to": "BAYMD"
+    },
+    "OLMIP": {
+      "date": "2021-07-01",
+      "to": "OLMK"
+    },
+    "OLMKS": {
+      "date": "2013-04-01",
+      "to": "OLMIP"
+    },
+    "OSGYO": {
+      "date": "2002-01-02",
+      "to": "GRGYO"
+    },
+    "OTOSN": {
+      "date": "2000-01-04",
+      "to": "FROTO"
+    },
+    "OZFIN": {
+      "date": "2009-01-02",
+      "to": "OZGYO"
+    },
+    "PEGPR": {
+      "date": "2000-01-04",
+      "to": "BSPRO"
+    },
+    "PEGYO": {
+      "date": "2024-06-03",
+      "to": "PEHOL"
+    },
+    "PEHOL": {
+      "date": "2025-08-01",
+      "to": "TEHOL"
+    },
+    "PERYO": {
+      "date": "2007-01-04",
+      "to": "PEGYO"
+    },
+    "PRKTE": {
+      "date": "2011-01-03",
+      "to": "PRKME"
+    },
+    "QNBFB": {
+      "date": "2024-11-01",
+      "to": "QNBTR"
+    },
+    "QNBFL": {
+      "date": "2024-12-02",
+      "to": "QNBFK"
+    },
+    "RANTL": {
+      "date": "2003-01-02",
+      "to": "TEKFK"
+    },
+    "RHEAG": {
+      "date": "2023-07-03",
+      "to": "ICUGS"
+    },
+    "SAGYO": {
+      "date": "2011-12-01",
+      "to": "SAFGY"
+    },
+    "SELGD": {
+      "date": "2025-10-01",
+      "to": "DUNYH"
+    },
+    "SERVE": {
+      "date": "2022-09-01",
+      "to": "KUVVA"
+    },
+    "SMENS": {
+      "date": "2000-01-04",
+      "to": "PRKAB"
+    },
+    "SMIST": {
+      "date": "2009-09-01",
+      "to": "BNKTR"
+    },
+    "SNKRN": {
+      "date": "2026-02-02",
+      "to": "GATEG"
+    },
+    "SODAS": {
+      "date": "2001-01-02",
+      "to": "SODA"
+    },
+    "SYBYO": {
+      "date": "2004-01-02",
+      "to": "TSKYO"
+    },
+    "TACTR": {
+      "date": "2022-01-03",
+      "to": "OTTO"
+    },
+    "TACYO": {
+      "date": "2012-08-02",
+      "to": "DAGHL"
+    },
+    "TATKS": {
+      "date": "2013-12-02",
+      "to": "TATGD"
+    },
+    "TCHOL": {
+      "date": "2017-08-01",
+      "to": "SALIX"
+    },
+    "TCRYO": {
+      "date": "2013-10-01",
+      "to": "TCHOL"
+    },
+    "TEKFK": {
+      "date": "2011-10-03",
+      "to": "GSDDE"
+    },
+    "TEKST": {
+      "date": "2016-01-04",
+      "to": "ICBCT"
+    },
+    "TEPAS": {
+      "date": "2014-08-01",
+      "to": "MENBA"
+    },
+    "TETMT": {
+      "date": "2024-10-01",
+      "to": "LYDYE"
+    },
+    "TEZSN": {
+      "date": "2002-01-02",
+      "to": "CMLOJ"
+    },
+    "TIRE": {
+      "date": "2022-11-01",
+      "to": "MNDTR"
+    },
+    "TKBNK": {
+      "date": "2010-11-01",
+      "to": "KLNMA"
+    },
+    "TKSYO": {
+      "date": "2012-04-02",
+      "to": "ASYO"
+    },
+    "TKURU": {
+      "date": "2021-11-01",
+      "to": "TETMT"
+    },
+    "TPFAC": {
+      "date": "2005-01-03",
+      "to": "FACFA"
+    },
+    "UCAK": {
+      "date": "2014-04-01",
+      "to": "USAS"
+    },
+    "UTPYA": {
+      "date": "2022-10-03",
+      "to": "ZEDUR"
+    },
+    "UZERB": {
+      "date": "2024-08-01",
+      "to": "INTEK"
+    },
+    "VANET": {
+      "date": "2010-01-04",
+      "to": "METRO"
+    },
+    "VARYO": {
+      "date": "2010-11-01",
+      "to": "EGCYH"
+    },
+    "VKBYO": {
+      "date": "2014-05-02",
+      "to": "VKFYO"
+    },
+    "VKFRS": {
+      "date": "2010-11-01",
+      "to": "RHEAG"
+    },
+    "VKFYT": {
+      "date": "2012-05-02",
+      "to": "VKBYO"
+    },
+    "YASAS": {
+      "date": "2003-01-02",
+      "to": "DYOBY"
+    },
+    "YAZIC": {
+      "date": "2018-01-02",
+      "to": "AGHOL"
+    },
+    "YKGYO": {
+      "date": "2021-07-01",
+      "to": "KGYO"
+    },
+    "YKRYO": {
+      "date": "2010-11-01",
+      "to": "YKBYO"
+    },
+    "YYGYO": {
+      "date": "2011-05-02",
+      "to": "YGYO"
+    },
+    "ZTM15": {
+      "date": "2024-08-05",
+      "to": "ZTM25"
+    }
+  },
+  "delisted": {
+    "ABANA": "2008-05-01",
+    "ACIBD": "2012-10-05",
+    "ADANA": "2020-05-21",
+    "ADBGR": "2020-05-21",
+    "ADNAC": "2020-05-21",
+    "AFMAS": "2014-04-04",
+    "AGIDA": "2004-02-23",
+    "AKALT": "2013-01-08",
+    "AKFEN": "2016-05-12",
+    "AKIPD": "2009-12-25",
+    "AKPAZ": "2018-05-02",
+    "AKSEL": "2018-02-26",
+    "AKTAS": "2002-08-16",
+    "ALBTS": "2026-03-18",
+    "ALFA": "2008-11-17",
+    "ALNTF": "2015-07-27",
+    "ANACM": "2020-09-30",
+    "ANBRA": "2000-07-24",
+    "ANELT": "2018-12-03",
+    "APEKS": "2002-01-15",
+    "ARAT": "2008-11-17",
+    "ARBUL": "2016-03-24",
+    "ARFYO": "2014-10-23",
+    "ARTI": "2021-03-01",
+    "ARTOG": "2015-11-30",
+    "ASCEL": "2018-02-19",
+    "ASLAN": "2020-05-21",
+    "ASYAB": "2016-07-25",
+    "ATAC": "2014-11-13",
+    "ATPET": "2019-03-21",
+    "BAKAN": "2017-03-07",
+    "BERDN": "2013-07-01",
+    "BMEKS": "2019-03-12",
+    "BNKTR": "2019-01-17",
+    "BOLUC": "2020-05-21",
+    "BOYNR": "2016-03-07",
+    "BOYP": "2019-12-25",
+    "BSHEV": "2014-02-26",
+    "BYRBY": "2002-06-10",
+    "BYSAN": "2011-10-10",
+    "CARFA": "2015-08-07",
+    "CARFB": "2015-08-07",
+    "CBSBO": "2014-01-02",
+    "CLKHO": "2015-11-30",
+    "CMLOJ": "2007-09-03",
+    "CUKEL": "2003-06-18",
+    "CYTAS": "2009-05-22",
+    "DEMIR": "2001-09-20",
+    "DENCM": "2020-09-30",
+    "DENIZ": "2019-12-16",
+    "DENTA": "2014-04-01",
+    "DGZTE": "2019-02-20",
+    "DJIMT": "2016-04-01",
+    "DMISH": "2018-05-02",
+    "DYHOL": "2014-09-02",
+    "ECYAP": "2015-04-28",
+    "EFES": "2006-12-27",
+    "EGBRA": null,
+    "EGCEY": "2020-10-30",
+    "EGCYH": "2020-10-30",
+    "EGCYO": "2020-10-30",
+    "EGDIS": "2002-08-16",
+    "EGFIN": "2010-11-12",
+    "EGHOL": "2008-11-17",
+    "EGIYM": "2008-11-17",
+    "EGYO": "2014-07-25",
+    "EMEK": "2002-01-30",
+    "EMPAS": "2000-10-18",
+    "EMSAN": "2000-10-18",
+    "ENKA": "2002-07-22",
+    "ERCYS": null,
+    "ERICO": "2015-11-30",
+    "ESBNK": "2001-04-03",
+    "ESEMS": "2018-04-17",
+    "FACF": "2004-05-13",
+    "FBIST": "2019-01-17",
+    "FENIS": "2016-12-01",
+    "FNSYO": "2014-11-10",
+    "FORTS": "2011-02-16",
+    "FVORI": "2015-11-30",
+    "GARON": "2014-09-04",
+    "GEDIZ": "2016-12-01",
+    "GENYH": "2017-04-27",
+    "GIMA": "2006-08-22",
+    "GNPWR": "2016-12-01",
+    "GOLDP": "2019-09-16",
+    "GOLDS": "2013-04-05",
+    "GORBN": "2004-12-22",
+    "GRUND": "2009-07-10",
+    "GT30": "2016-01-14",
+    "GUMUS": "2002-08-16",
+    "GUNEY": null,
+    "HALKS": "2020-09-01",
+    "HITIT": "2015-11-30",
+    "HZNDR": "2016-11-07",
+    "IHFIN": "2001-11-07",
+    "IKTFN": "2004-05-13",
+    "INMDY": "2002-01-15",
+    "IST30": "2019-01-17",
+    "ISUVT": "2014-08-25",
+    "ISY30": "2019-07-09",
+    "ISYHO": "2014-10-01",
+    "IZOCM": "2019-10-02",
+    "KAVPA": "2008-07-28",
+    "KEPEZ": "2003-06-18",
+    "KILER": "2016-01-04",
+    "KIPA": "2018-08-31",
+    "KOTKS": "2007-02-07",
+    "KOYTS": "2002-08-16",
+    "KPHOL": "2020-07-24",
+    "KRATL": "2017-02-07",
+    "KTLME": "2016-01-04",
+    "LATEK": "2015-11-30",
+    "LIOYS": "2008-09-19",
+    "MANGO": "2015-11-30",
+    "MARET": "2003-08-11",
+    "MDRNU": "2002-05-07",
+    "MEDYA": "2008-11-17",
+    "MEGES": "2008-12-24",
+    "MEMSA": "2020-11-27",
+    "MENBA": "2017-10-04",
+    "METAL": "2020-07-06",
+    "METAS": "2003-10-08",
+    "MIGRS": "2009-06-02",
+    "MRTGG": "2016-05-18",
+    "MUTLU": "2015-03-23",
+    "NERGS": "2012-12-13",
+    "NTTUR": "2017-10-19",
+    "OLMK": "2022-10-20",
+    "OYSAC": "2007-11-09",
+    "OZBAL": "2022-01-12",
+    "PASTA": null,
+    "PIMAS": "2017-12-29",
+    "PLASP": "2016-04-14",
+    "PMVR3": "2020-03-17",
+    "PNET": "2000-08-11",
+    "PNUN": null,
+    "POLYL": "2012-12-13",
+    "PRTAS": "2014-01-02",
+    "PTOFS": "2015-05-06",
+    "RAKSE": "2007-06-15",
+    "RANLO": "2014-07-25",
+    "RKSEV": "2007-06-15",
+    "ROYAL": "2026-04-17",
+    "SABAH": "2008-11-17",
+    "SAFGY": "2017-01-19",
+    "SALIX": "2020-07-10",
+    "SAPAZ": "2008-11-17",
+    "SEZGD": "2002-11-18",
+    "SIFAS": "2012-12-13",
+    "SKPLC": "2015-02-12",
+    "SLVRP": "2016-04-01",
+    "SODA": "2020-09-30",
+    "SOKSA": "2002-08-16",
+    "SPTUR": "2010-02-22",
+    "SVGSH": "2001-07-09",
+    "SYBNK": "2002-04-26",
+    "TARAF": "2016-07-28",
+    "TEBNK": "2015-06-25",
+    "TNSAS": "2006-08-03",
+    "TOFAS": "2001-06-11",
+    "TOPFN": "2006-11-09",
+    "TPBNK": "2002-01-31",
+    "TRKCM": "2020-09-30",
+    "TRNSK": "2018-04-17",
+    "TSKYO": "2012-08-13",
+    "TUDDF": "2015-09-10",
+    "TUMTK": "2011-10-10",
+    "TURSP": "2015-09-11",
+    "UKIM": "2012-03-30",
+    "UNICO": "2015-12-07",
+    "UNTAR": "2007-02-07",
+    "UNYEC": "2020-05-21",
+    "USAS": "2017-10-04",
+    "UYUM": "2016-11-03",
+    "UZEL": "2012-07-20",
+    "VIAGO": "2016-07-27",
+    "YABNK": "2001-04-03",
+    "YGYO": "2026-03-19",
+    "YKBYO": "2013-12-30",
+    "YKFIN": "2012-07-23",
+    "YKSGR": "2014-04-04",
+    "YTFYO": "2009-07-10"
+  },
+  "retrieved": "2026-12-15",
+  "sources": [
+    "https://borsaistanbul.com/datum/IslemSirasiKapananSirketler.xls",
+    "https://borsaistanbul.com/datum/payadvekoddegisiklikleri.zip"
+  ]
+}

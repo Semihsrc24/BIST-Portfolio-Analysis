@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIST · Hibrit yön tahmini</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#192f34;font:16px/1.55 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(970px,94%);margin:3% auto}article,header{padding:clamp(16px,3vw,36px);border-radius:16px;margin-bottom:14px;background:white}
+header{background:#12353b;color:white}header p{color:#d3eae8}b{color:#086b64}small{letter-spacing:.12em;color:#a2e7da;font-weight:600}
+h1{font-size:clamp(25px,4vw,43px);letter-spacing:-.04em;line-height:1.15;margin:.4em 0}h2,h3,p{margin:0 0 .6em}
+h2{letter-spacing:-.025em;font-size:1.35rem}h3{font-size:.94rem}p{color:#465b61;max-width:85ch}p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px}td,th{border-bottom:1px solid #d9e3e1;text-align:right;padding:10px 5px}
+th{font-weight:600}th:first-child{text-align:left}tr:first-child{font-size:.87em;color:#516669}tr:nth-child(2),tr:nth-child(3){background:#eef8f5}
+summary{cursor:pointer;padding:8px 0;font-weight:600;color:#086b64}details,article{break-inside:avoid}
+@media(max-width:630px){table{font-size:clamp(10.5px,2.8vw,14px);table-layout:fixed}th,td{padding:7px 1px;overflow-wrap:anywhere}th:first-child{width:26%}article{padding:12px}}
+@media print{body{font-size:11px;background:white}main{width:100%}article,header{margin:0;padding:12px}header{color:#12353b;background:white}header p,small{color:#365c61}td,th{padding:4px}}
+</style></head>
+<body><main><header><small>BIST &nbsp; / &nbsp; MAKİNE ÖĞRENMESİ &nbsp; · &nbsp; ARALIK 2026</small>
+<h1>Haberler ve fiyatlarla yön tahmini</h1>
+<p>Bir sonraki beş dakikada kapanışın yükselmesini, aynı kalmasını veya düşmesini tahmin eden üç sınıflı model. Türkçe haber duygu puanları, KAP açıklamaları ve bilanço oranları fiyat ve hacimle birlikte kullanıldı.</p></header>
+<article><h2>Yeni iki seanstaki performans</h2>
+<p>16–17 Aralık 2026 · 418 hisse · 24.350 tahmin. Sinyallerin tamamı ölçüldü. AL için precision verilen sinyallerin isabetini, recall yükselişlerin yakalanma oranını gösteriyor.</p>
+<table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Hibrit</th><td>%50,97</td><td>%45,54</td><td>%45,21</td><td>%45,87</td></tr><tr><th>AL odaklı hibrit</th><td>%48,64</td><td>%53,28</td><td>%75,35</td><td>%41,21</td></tr><tr><th>Önceki model</th><td>%49,89</td><td>%49,61</td><td>%58,50</td><td>%43,06</td></tr><tr><th>Önceki AL odaklı</th><td>%47,80</td><td>%52,45</td><td>%74,86</td><td>%40,36</td></tr><tr><th>Son yönün tersi</th><td>%45,47</td><td>%45,82</td><td>%50,76</td><td>%41,75</td></tr></table>
+<p>AL odaklı hibrit <b>5.705 yükselişi</b> yakaladı ve 8.139 yanlış AL sinyali verdi. %85 doğruluk hedefine ulaşılamadı. İki günlük örnek uzun dönem için yeterli kanıt sunmuyor.</p>
+<details><summary>Günlere göre sonuçlar</summary><h3>2026-12-16</h3><table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Hibrit</th><td>%51,50</td><td>%45,30</td><td>%43,83</td><td>%46,88</td></tr><tr><th>AL odaklı hibrit</th><td>%49,08</td><td>%52,98</td><td>%73,54</td><td>%41,40</td></tr></table><h3>2026-12-17</h3><table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>Hibrit</th><td>%50,45</td><td>%45,76</td><td>%46,57</td><td>%44,98</td></tr><tr><th>AL odaklı hibrit</th><td>%48,21</td><td>%53,57</td><td>%77,13</td><td>%41,03</td></tr></table></details></article>
+<article><h2>Haberler kararı ne kadar değiştirdi?</h2>
+<p>Hibrit modelin girdilerinde 2.714 tahmin için son üç günden haber, 2.866 tahmin için son yedi günden KAP duyurusu vardı. Eksik kaynaklarda fiyat ve mevcut diğer özellikler kullanıldı.</p>
+<p>Haber puanı kaldırıldığında 119 AL olasılığı ve <b>2 sınıf kararı</b> değişti. Haber puanı olmadan doğruluk %50,98 oldu. Bu kontrol eğitimde öğrenilen ilişkinin nedensel olduğunu göstermez.</p>
+<p>15 Aralık’ta sabitlenen haber arşiviyle ilk doğruluk %50,98 oldu. Üstteki tabloda dönem sonrasında alınan haberler yayın saatlerine göre eklendi. Model ağırlıkları ve eşikler aynı kaldı.</p></article>
+<article><h2>TCN + GRU ile ek deney</h2>
+<p>Fiyat serileri nedensel evrişim ve GRU katmanlarından geçti. Haber, KAP ve finansal oranlar doğrudan karar katmanına eklendi. Bu mimari önceki sonuçlar görüldükten sonra denendi.</p>
+<table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>TCN + GRU</th><td>%50,80</td><td>%45,29</td><td>%45,23</td><td>%45,34</td></tr><tr><th>LightGBM ile</th><td>%50,81</td><td>%44,60</td><td>%43,52</td><td>%45,74</td></tr><tr><th>AL odaklı</th><td>%48,90</td><td>%53,24</td><td>%74,71</td><td>%41,35</td></tr></table>
+<details><summary>18 Aralık · kısmi seans kontrolü</summary>
+<p>Uygulamadaki 30 sembolün 30 tanesinde saat 15.00’e kadar 300 geçerli tahmin oluştu. Daha dar hisse listesi ve kısmi seans nedeniyle bu sonuç ana teste dahil edilmedi.</p>
+<table><tr><th>Karar</th><th>Doğruluk</th><th>AL F1</th><th>AL recall</th><th>AL precision</th></tr><tr><th>TCN + GRU</th><td>%48,67</td><td>%44,98</td><td>%73,68</td><td>%32,37</td></tr><tr><th>LightGBM ile</th><td>%50,33</td><td>%44,54</td><td>%69,74</td><td>%32,72</td></tr><tr><th>AL odaklı</th><td>%37,67</td><td>%45,32</td><td>%98,68</td><td>%29,41</td></tr></table></details></article>
+<article><h2>Zamana göre doğrulama ve maliyet</h2>
+<p>LightGBM her dönemin öncesindeki verilerle yeniden eğitildi. Bu bölüm hibritin ağaç bileşenini ölçüyor.</p>
+<table><tr><th>Dönem</th><th>Tahmin</th><th>Doğruluk</th></tr><tr><th>2026-11-04 – 2026-11-17</th><td>151.275</td><td>%49,66</td></tr><tr><th>2026-11-18 – 2026-12-01</th><td>125.800</td><td>%50,64</td></tr><tr><th>2026-12-02 – 2026-12-15</th><td>119.016</td><td>%49,37</td></tr></table>
+<p>30 seansta AL sonrası bir sonraki çubuğun açılışından kapanışına kadar yapılan varsayımsal işlemlerin toplam getirisi masrafsız %2,89, alış ve satışta ayrı ayrı 5 baz puan maliyetle %-16,96 oldu. Emir gerçekleşmesi ve piyasa etkisi doğrulanmadı.</p>
+<details><summary>Mimari ve sınırlar</summary>
+<p>50 ardışık çubuk üzerinden LightGBM, PatchTST ve Temporal Fusion Transformer tabanlı tek ufuklu sınıflandırıcılar eğitildi. Karar ağırlıkları 2–15 Aralık döneminde seçildi. Hisse evreninde güncel kodlar kullanıldığı için geçmişte kapanan şirketler eksik kalabilir. Örtüşen pencereler bağımsız gözlem sayılmaz.</p>
+<p>Veri kaynakları Yahoo Finance, Google Haberler, KAP ve Hugging Face üzerindeki umarigan/stock_intraday_data arşividir. Araştırma amaçlıdır.</p></details></article>
+</main></body></html>

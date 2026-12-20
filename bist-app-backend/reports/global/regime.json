@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "gold": {
+      "rows": 6601,
+      "first": "2000-08-30",
+      "last": "2026-12-17"
+    },
+    "brent": {
+      "rows": 4827,
+      "first": "2007-07-30",
+      "last": "2026-12-17"
+    },
+    "wti": {
+      "rows": 6608,
+      "first": "2000-08-23",
+      "last": "2026-12-17"
+    },
+    "usd": {
+      "rows": 5709,
+      "first": "2005-01-03",
+      "last": "2026-12-17"
+    },
+    "market": {
+      "rows": 6745,
+      "first": "2000-01-04",
+      "last": "2026-12-17"
+    },
+    "vix": {
+      "rows": 6784,
+      "first": "2000-01-03",
+      "last": "2026-12-17"
+    },
+    "sp500": {
+      "rows": 6781,
+      "first": "2000-01-03",
+      "last": "2026-12-17"
+    },
+    "dax": {
+      "rows": 6848,
+      "first": "2000-01-03",
+      "last": "2026-12-17"
+    }
+  },
+  "train": 2139683,
+  "first": "2000-06-21",
+  "last_outcome": "2026-08-31",
+  "features": [
+    "r1",
+    "trend5",
+    "trend20",
+    "trend60",
+    "risk20",
+    "breadth20",
+    "from_peak",
+    "activity",
+    "up_streak",
+    "gold_sensitivity",
+    "brent_sensitivity",
+    "usd_sensitivity",
+    "sp500_sensitivity",
+    "gold",
+    "brent",
+    "wti",
+    "usd",
+    "market",
+    "vix",
+    "sp500",
+    "dax"
+  ]
+}

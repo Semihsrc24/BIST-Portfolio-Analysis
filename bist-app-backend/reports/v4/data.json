@@ -1,0 +1,74 @@
+{
+  "source": "data\\v2\\prices.csv.gz",
+  "symbols": 631,
+  "sessions": 6593,
+  "first": "2000-05-10",
+  "last": "2026-12-15",
+  "features": 59,
+  "h5": {
+    "eligible": 2190145,
+    "filled": 2177906,
+    "partitions": {
+      "train": {
+        "rows": 1638082,
+        "filled": 1626575,
+        "liquid_filled": 549606,
+        "sessions": 5519,
+        "first": "2000-08-18",
+        "last": "2022-12-22",
+        "last_exit": "2022-12-30"
+      },
+      "valid": {
+        "rows": 256936,
+        "filled": 256524,
+        "liquid_filled": 49147,
+        "sessions": 492,
+        "first": "2023-01-02",
+        "last": "2024-12-23",
+        "last_exit": "2024-12-31"
+      },
+      "test": {
+        "rows": 288834,
+        "filled": 288521,
+        "liquid_filled": 48313,
+        "sessions": 484,
+        "first": "2025-01-02",
+        "last": "2026-12-07",
+        "last_exit": "2026-12-15"
+      }
+    }
+  },
+  "h10": {
+    "eligible": 2187208,
+    "filled": 2174075,
+    "partitions": {
+      "train": {
+        "rows": 1635890,
+        "filled": 1623591,
+        "liquid_filled": 548946,
+        "sessions": 5514,
+        "first": "2000-08-18",
+        "last": "2022-12-15",
+        "last_exit": "2022-12-30"
+      },
+      "valid": {
+        "rows": 254092,
+        "filled": 253644,
+        "liquid_filled": 48642,
+        "sessions": 487,
+        "first": "2023-01-02",
+        "last": "2024-12-16",
+        "last_exit": "2024-12-31"
+      },
+      "test": {
+        "rows": 285710,
+        "filled": 285343,
+        "liquid_filled": 47810,
+        "sessions": 479,
+        "first": "2025-01-02",
+        "last": "2026-11-30",
+        "last_exit": "2026-12-15"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# Claude worktrees
+.claude/worktrees/
+
+# Flutter build
+bist_mobile_app/build/
+bist_mobile_app/.dart_tool/
+bist_mobile_app/.flutter-plugins
+bist_mobile_app/.flutter-plugins-dependencies
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# macOS
+.DS_Store
+.env
+*.csv
+*.pkl
+
+# Local development, credentials and generated files
+.local-tools/
+.idea/
+.pytest_cache/
+.ruff_cache/
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.joblib
+bist-app-backend/saved_models/
+bist-app-backend/model_backups/
+bist-app-backend/data/processed/
+/borsa-app-demo.zip
+bist-app-backend/data/v2/
+bist-app-backend/data/v4/
+bist-app-backend/data/forecasts/
+bist-app-backend/data/intraday/
+/borsa-app-intraday-demo.zip
+/bist-hybrid-cv.zip
+/bist-global-cv.zip
+
+# Local reports, personal documents and credentials
+*.docx
+*.pdf
+*.zip
+*.pem
+*.key
+*.jks
+*.keystore
+*.log

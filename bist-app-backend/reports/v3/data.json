@@ -1,0 +1,54 @@
+{
+  "source": "data\\intraday\\forward",
+  "symbols": 628,
+  "sessions": 59,
+  "first": "2026-09-25",
+  "last": "2026-12-17",
+  "horizon_bars": 12,
+  "features": 41,
+  "eligible": 2635236,
+  "filled": 2529275,
+  "cleaning": {
+    "raw": 3163872,
+    "invalid_time": 0,
+    "duplicate": 0,
+    "conflicting_time": 0,
+    "outside_session": 36799,
+    "invalid_price": 0,
+    "nonpositive_volume": 184,
+    "flagged_moves": 290,
+    "usable": 3126889
+  },
+  "partitions": {
+    "train": {
+      "rows": 1053934,
+      "filled": 1015225,
+      "sessions": 23,
+      "first": "2026-09-29",
+      "last": "2026-10-30"
+    },
+    "valid": {
+      "rows": 706108,
+      "filled": 680061,
+      "sessions": 15,
+      "first": "2026-11-02",
+      "last": "2026-11-20"
+    },
+    "test": {
+      "rows": 783201,
+      "filled": 746361,
+      "sessions": 17,
+      "first": "2026-11-23",
+      "last": "2026-12-15"
+    },
+    "forward": {
+      "rows": 91993,
+      "filled": 87628,
+      "sessions": 2,
+      "first": "2026-12-16",
+      "last": "2026-12-17"
+    }
+  },
+  "mean_round_trip_cost_bps": 30.556358337402344,
+  "median_round_trip_cost_bps": 19.187808990478516
+}

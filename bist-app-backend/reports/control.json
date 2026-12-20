@@ -1,0 +1,205 @@
+{
+  "start": "2026-04-21",
+  "end": "2026-12-04",
+  "rows": 1872,
+  "with_news": 260,
+  "coverage": 0.1388888888888889,
+  "changed": 30,
+  "technical": {
+    "accuracy": 0.390491452991453,
+    "macro_f1": 0.3844509696114529,
+    "log_loss": 1.0766284405732311,
+    "confusion_matrix": [
+      [
+        168,
+        269,
+        343
+      ],
+      [
+        83,
+        337,
+        188
+      ],
+      [
+        108,
+        150,
+        226
+      ]
+    ],
+    "roc_auc_ovr_macro": 0.6022953001196232
+  },
+  "hybrid": {
+    "accuracy": 0.38621794871794873,
+    "macro_f1": 0.37931744793756206,
+    "log_loss": 1.077958684468938,
+    "confusion_matrix": [
+      [
+        158,
+        273,
+        349
+      ],
+      [
+        79,
+        336,
+        193
+      ],
+      [
+        103,
+        152,
+        229
+      ]
+    ],
+    "roc_auc_ovr_macro": 0.6008353138093709
+  },
+  "confidence_thresholds": [
+    {
+      "threshold": 0.4,
+      "selected": 863,
+      "correct": 367,
+      "coverage": 0.46100427350427353,
+      "accuracy": 0.42526071842410196,
+      "predicted_counts": [
+        97,
+        469,
+        297
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "selected": 309,
+      "correct": 152,
+      "coverage": 0.16506410256410256,
+      "accuracy": 0.4919093851132686,
+      "predicted_counts": [
+        21,
+        217,
+        71
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "selected": 114,
+      "correct": 50,
+      "coverage": 0.060897435897435896,
+      "accuracy": 0.43859649122807015,
+      "predicted_counts": [
+        0,
+        87,
+        27
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "selected": 29,
+      "correct": 15,
+      "coverage": 0.015491452991452992,
+      "accuracy": 0.5172413793103449,
+      "predicted_counts": [
+        0,
+        29,
+        0
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "selected": 6,
+      "correct": 2,
+      "coverage": 0.003205128205128205,
+      "accuracy": 0.3333333333333333,
+      "predicted_counts": [
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "selected": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "accuracy": null,
+      "predicted_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "selected": 0,
+      "correct": 0,
+      "coverage": 0.0,
+      "accuracy": null,
+      "predicted_counts": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "covered_technical": {
+    "accuracy": 0.4307692307692308,
+    "macro_f1": 0.4272068511198946,
+    "log_loss": 1.0653506280991552,
+    "confusion_matrix": [
+      [
+        31,
+        35,
+        50
+      ],
+      [
+        13,
+        51,
+        14
+      ],
+      [
+        16,
+        20,
+        30
+      ]
+    ],
+    "roc_auc_ovr_macro": 0.6116266616028198
+  },
+  "covered_hybrid": {
+    "accuracy": 0.4,
+    "macro_f1": 0.391975599164998,
+    "log_loss": 1.0749283841482447,
+    "confusion_matrix": [
+      [
+        21,
+        39,
+        56
+      ],
+      [
+        9,
+        50,
+        19
+      ],
+      [
+        11,
+        22,
+        33
+      ]
+    ],
+    "roc_auc_ovr_macro": 0.6023868922375
+  },
+  "hold_accuracy": 0.3247863247863248,
+  "symbols": [
+    "AKGRT.IS",
+    "ALFAS.IS",
+    "ANELE.IS",
+    "AYDEM.IS",
+    "CANTE.IS",
+    "CEMTS.IS",
+    "EGEEN.IS",
+    "GSDHO.IS",
+    "GWIND.IS",
+    "KAREL.IS",
+    "KORDS.IS",
+    "LOGO.IS"
+  ],
+  "technical_sha256": "6fe5715f648c22bed69563251fcac24b36dc51c220f71d692859d1095dc362f2",
+  "headlines": 275,
+  "prices_sha256": "9a8f0c0c7fc310d4668d4a248ff347439d2cdaeaa28b7952cbc78a4f6c3d9fee",
+  "rss_sha256": "6151336dce99344508d10828fd1e58810273e0c28dc4f2b9686bb69b0a48822f"
+}

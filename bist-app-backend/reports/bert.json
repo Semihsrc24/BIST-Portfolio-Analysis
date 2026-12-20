@@ -1,0 +1,32 @@
+{
+  "encoder": "dbmdz/bert-base-turkish-cased",
+  "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+  "training": 84294,
+  "validation": 29603,
+  "labels": [
+    "Negatif",
+    "N\u00f6tr",
+    "Pozitif"
+  ],
+  "epochs": 8,
+  "accuracy": 0.7780630341519441,
+  "macro_f1": 0.7036536576016669,
+  "confusion_matrix": [
+    [
+      3280,
+      379,
+      627
+    ],
+    [
+      781,
+      3146,
+      1198
+    ],
+    [
+      2493,
+      1092,
+      16607
+    ]
+  ],
+  "majority_accuracy": 0.6820930311117116
+}

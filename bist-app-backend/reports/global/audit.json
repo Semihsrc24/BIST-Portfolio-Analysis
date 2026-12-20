@@ -1,0 +1,195 @@
+{
+  "queries": 266,
+  "failures": [
+    [
+      "energy",
+      "HTTPError"
+    ],
+    [
+      "KCHOL",
+      "HTTPError"
+    ],
+    [
+      "AYCES AYDEM AYEN AYES AZTEK BAGFS",
+      "HTTPError"
+    ],
+    [
+      "PAHOL PAMEL PAPIL PARSN PASEU PATEK",
+      "HTTPError"
+    ],
+    [
+      "PKART PKENT PLTUR PNLSN PNSUT POLHO",
+      "HTTPError"
+    ]
+  ],
+  "duplicates": 1113,
+  "companies": 399,
+  "counts": {
+    "company": 6311,
+    "world": 6488
+  },
+  "themes": {
+    "conflict": 1391,
+    "energy": 1135,
+    "local": 1287,
+    "rates": 1352,
+    "risk": 1323
+  },
+  "additional_pairs": 3770,
+  "distinct_hashes": 12720,
+  "stock_hourly": 129806,
+  "market_hourly": 65879,
+  "trend_groups": {
+    "paired": [
+      {
+        "trend": "down",
+        "tone": "missing",
+        "rows": 12377,
+        "actual_up": 0.3028197463036277,
+        "accuracy": 0.5153106568635372
+      },
+      {
+        "trend": "down",
+        "tone": "negative",
+        "rows": 634,
+        "actual_up": 0.277602523659306,
+        "accuracy": 0.5630914826498423
+      },
+      {
+        "trend": "down",
+        "tone": "neutral",
+        "rows": 1571,
+        "actual_up": 0.30426479949077023,
+        "accuracy": 0.49840865690642905
+      },
+      {
+        "trend": "down",
+        "tone": "positive",
+        "rows": 4978,
+        "actual_up": 0.3177983125753315,
+        "accuracy": 0.4973885094415428
+      },
+      {
+        "trend": "flat",
+        "tone": "missing",
+        "rows": 2626,
+        "actual_up": 0.33434881949733436,
+        "accuracy": 0.48134044173648133
+      },
+      {
+        "trend": "flat",
+        "tone": "negative",
+        "rows": 184,
+        "actual_up": 0.22282608695652173,
+        "accuracy": 0.5760869565217391
+      },
+      {
+        "trend": "flat",
+        "tone": "neutral",
+        "rows": 259,
+        "actual_up": 0.3281853281853282,
+        "accuracy": 0.4555984555984556
+      },
+      {
+        "trend": "flat",
+        "tone": "positive",
+        "rows": 605,
+        "actual_up": 0.34545454545454546,
+        "accuracy": 0.4578512396694215
+      },
+      {
+        "trend": "up",
+        "tone": "missing",
+        "rows": 616,
+        "actual_up": 0.349025974025974,
+        "accuracy": 0.48538961038961037
+      },
+      {
+        "trend": "up",
+        "tone": "neutral",
+        "rows": 65,
+        "actual_up": 0.3230769230769231,
+        "accuracy": 0.6461538461538462
+      },
+      {
+        "trend": "up",
+        "tone": "positive",
+        "rows": 391,
+        "actual_up": 0.319693094629156,
+        "accuracy": 0.5421994884910486
+      }
+    ],
+    "fresh": [
+      {
+        "trend": "down",
+        "tone": "missing",
+        "rows": 1489,
+        "actual_up": 0.2941571524513096,
+        "accuracy": 0.5177971793149765
+      },
+      {
+        "trend": "down",
+        "tone": "negative",
+        "rows": 104,
+        "actual_up": 0.3269230769230769,
+        "accuracy": 0.4326923076923077
+      },
+      {
+        "trend": "down",
+        "tone": "neutral",
+        "rows": 212,
+        "actual_up": 0.28773584905660377,
+        "accuracy": 0.5
+      },
+      {
+        "trend": "down",
+        "tone": "positive",
+        "rows": 729,
+        "actual_up": 0.27983539094650206,
+        "accuracy": 0.5075445816186557
+      },
+      {
+        "trend": "flat",
+        "tone": "missing",
+        "rows": 355,
+        "actual_up": 0.30140845070422534,
+        "accuracy": 0.43661971830985913
+      },
+      {
+        "trend": "flat",
+        "tone": "negative",
+        "rows": 26,
+        "actual_up": 0.34615384615384615,
+        "accuracy": 0.46153846153846156
+      },
+      {
+        "trend": "flat",
+        "tone": "neutral",
+        "rows": 27,
+        "actual_up": 0.2962962962962963,
+        "accuracy": 0.5185185185185185
+      },
+      {
+        "trend": "flat",
+        "tone": "positive",
+        "rows": 148,
+        "actual_up": 0.2972972972972973,
+        "accuracy": 0.5
+      },
+      {
+        "trend": "up",
+        "tone": "missing",
+        "rows": 92,
+        "actual_up": 0.3695652173913043,
+        "accuracy": 0.44565217391304346
+      },
+      {
+        "trend": "up",
+        "tone": "positive",
+        "rows": 53,
+        "actual_up": 0.33962264150943394,
+        "accuracy": 0.5094339622641509
+      }
+    ]
+  }
+}

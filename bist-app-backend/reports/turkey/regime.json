@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "brent": {
+      "rows": 4827,
+      "first": "2007-07-30",
+      "last": "2026-12-17"
+    },
+    "usd": {
+      "rows": 5709,
+      "first": "2005-01-03",
+      "last": "2026-12-17"
+    },
+    "market": {
+      "rows": 6745,
+      "first": "2000-01-04",
+      "last": "2026-12-17"
+    }
+  },
+  "train": 2139683,
+  "first": "2000-06-21",
+  "last_outcome": "2026-08-31",
+  "features": [
+    "r1",
+    "trend5",
+    "trend20",
+    "trend60",
+    "risk20",
+    "breadth20",
+    "from_peak",
+    "activity",
+    "up_streak",
+    "brent_sensitivity",
+    "usd_sensitivity",
+    "market_sensitivity",
+    "brent",
+    "usd",
+    "market"
+  ]
+}

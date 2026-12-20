@@ -1,0 +1,653 @@
+{
+  "study_rows": 802333,
+  "daily": {
+    "train": 1455395,
+    "validation": 239994,
+    "test": 279046,
+    "purged": 5078,
+    "drift": {
+      "scope": "train",
+      "rows": 1455395,
+      "days": 5442,
+      "status": "drift",
+      "auc": 0.9401071613128974,
+      "downweighted": 668193,
+      "first": "2000-10-06",
+      "last": "2022-12-23",
+      "fold_auc": [
+        0.9447897832361761,
+        0.9311040177802622,
+        0.9444276829222538
+      ],
+      "recent_from": "2015-10-05",
+      "recent_rows": 640829,
+      "mean_weight": 0.7799996137619019,
+      "drivers": [
+        "gap_mean",
+        "range_mean",
+        "risk20",
+        "impact",
+        "body",
+        "gap_risk",
+        "gap"
+      ]
+    }
+  },
+  "paired": {
+    "all": {
+      "first_signal": "2026-12-16 14:10:00",
+      "last_outcome": "2026-12-17 18:00:00",
+      "distinct_times": 92,
+      "symbols": 418,
+      "model": {
+        "rows": 24350,
+        "correct": 12332,
+        "accuracy": 0.5064476386036961,
+        "macro_f1": 0.49651442299194054,
+        "classes": {
+          "SAT": {
+            "precision": 0.4787489355113416,
+            "recall": 0.6686128230078927,
+            "f1": 0.5579716683208518,
+            "actual": 9249,
+            "predicted": 12917
+          },
+          "TUT": {
+            "precision": 0.6372881355932203,
+            "recall": 0.4244355909694555,
+            "f1": 0.5095257074531686,
+            "actual": 7530,
+            "predicted": 5015
+          },
+          "AL": {
+            "precision": 0.45995637270177625,
+            "recall": 0.38990886276581693,
+            "f1": 0.4220458932018014,
+            "actual": 7571,
+            "predicted": 6418
+          }
+        },
+        "confusion_matrix": [
+          [
+            6184,
+            1214,
+            1851
+          ],
+          [
+            2719,
+            3196,
+            1615
+          ],
+          [
+            4014,
+            605,
+            2952
+          ]
+        ]
+      },
+      "reversal": {
+        "rows": 24350,
+        "correct": 11072,
+        "accuracy": 0.4547022587268994,
+        "macro_f1": 0.45519497526420616
+      },
+      "label_changes": 5108,
+      "open_to_close": {
+        "rows": 24350,
+        "correct": 10937,
+        "accuracy": 0.4491581108829569,
+        "macro_f1": 0.43735590571041083
+      },
+      "class_counts": [
+        9249,
+        7530,
+        7571
+      ]
+    }
+  },
+  "fresh": {
+    "all": {
+      "first_signal": "2026-12-18 14:10:00",
+      "last_outcome": "2026-12-18 15:15:00",
+      "distinct_times": 13,
+      "symbols": 271,
+      "model": {
+        "rows": 3240,
+        "correct": 1615,
+        "accuracy": 0.4984567901234568,
+        "macro_f1": 0.48790226092502015,
+        "classes": {
+          "SAT": {
+            "precision": 0.5074719800747198,
+            "recall": 0.6123215627347859,
+            "f1": 0.5549880830779708,
+            "actual": 1331,
+            "predicted": 1606
+          },
+          "TUT": {
+            "precision": 0.5938931297709924,
+            "recall": 0.40861344537815125,
+            "f1": 0.48413192283758555,
+            "actual": 952,
+            "predicted": 655
+          },
+          "AL": {
+            "precision": 0.4198161389172625,
+            "recall": 0.42946708463949845,
+            "f1": 0.42458677685950413,
+            "actual": 957,
+            "predicted": 979
+          }
+        },
+        "confusion_matrix": [
+          [
+            815,
+            173,
+            343
+          ],
+          [
+            338,
+            389,
+            225
+          ],
+          [
+            453,
+            93,
+            411
+          ]
+        ]
+      },
+      "reversal": {
+        "rows": 3240,
+        "correct": 1352,
+        "accuracy": 0.41728395061728396,
+        "macro_f1": 0.4177232754276056
+      },
+      "label_changes": 650,
+      "open_to_close": {
+        "rows": 3240,
+        "correct": 1454,
+        "accuracy": 0.4487654320987654,
+        "macro_f1": 0.43853202212027115
+      },
+      "class_counts": [
+        1331,
+        952,
+        957
+      ]
+    },
+    "new_keys": {
+      "first_signal": "2026-12-18 14:10:00",
+      "last_outcome": "2026-12-18 15:15:00",
+      "distinct_times": 13,
+      "symbols": 271,
+      "model": {
+        "rows": 2940,
+        "correct": 1452,
+        "accuracy": 0.49387755102040815,
+        "macro_f1": 0.48600285459983844,
+        "classes": {
+          "SAT": {
+            "precision": 0.49231843575418993,
+            "recall": 0.6030795551753636,
+            "f1": 0.5420991926182238,
+            "actual": 1169,
+            "predicted": 1432
+          },
+          "TUT": {
+            "precision": 0.5890625,
+            "recall": 0.42359550561797754,
+            "f1": 0.4928104575163399,
+            "actual": 890,
+            "predicted": 640
+          },
+          "AL": {
+            "precision": 0.42626728110599077,
+            "recall": 0.4199772985244041,
+            "f1": 0.4230989136649514,
+            "actual": 881,
+            "predicted": 868
+          }
+        },
+        "confusion_matrix": [
+          [
+            705,
+            170,
+            294
+          ],
+          [
+            309,
+            377,
+            204
+          ],
+          [
+            418,
+            93,
+            370
+          ]
+        ]
+      },
+      "reversal": {
+        "rows": 2940,
+        "correct": 1242,
+        "accuracy": 0.42244897959183675,
+        "macro_f1": 0.4230671386555877
+      },
+      "label_changes": 599,
+      "open_to_close": {
+        "rows": 2940,
+        "correct": 1306,
+        "accuracy": 0.44421768707482995,
+        "macro_f1": 0.43595392996776156
+      },
+      "class_counts": [
+        1169,
+        890,
+        881
+      ]
+    },
+    "later_signals": {
+      "first_signal": "2026-12-18 15:00:00",
+      "last_outcome": "2026-12-18 15:15:00",
+      "distinct_times": 3,
+      "symbols": 253,
+      "model": {
+        "rows": 749,
+        "correct": 326,
+        "accuracy": 0.43524699599465955,
+        "macro_f1": 0.4419138724081533,
+        "classes": {
+          "SAT": {
+            "precision": 0.2765432098765432,
+            "recall": 0.6292134831460674,
+            "f1": 0.38421955403087477,
+            "actual": 178,
+            "predicted": 405
+          },
+          "TUT": {
+            "precision": 0.6466666666666666,
+            "recall": 0.3975409836065574,
+            "f1": 0.49238578680203043,
+            "actual": 244,
+            "predicted": 150
+          },
+          "AL": {
+            "precision": 0.6030927835051546,
+            "recall": 0.3577981651376147,
+            "f1": 0.4491362763915547,
+            "actual": 327,
+            "predicted": 194
+          }
+        },
+        "confusion_matrix": [
+          [
+            112,
+            25,
+            41
+          ],
+          [
+            111,
+            97,
+            36
+          ],
+          [
+            182,
+            28,
+            117
+          ]
+        ]
+      },
+      "reversal": {
+        "rows": 749,
+        "correct": 318,
+        "accuracy": 0.42456608811748997,
+        "macro_f1": 0.422907184042508
+      },
+      "label_changes": 148,
+      "open_to_close": {
+        "rows": 749,
+        "correct": 312,
+        "accuracy": 0.4165554072096128,
+        "macro_f1": 0.42670769971586564
+      },
+      "class_counts": [
+        178,
+        244,
+        327
+      ]
+    }
+  },
+  "walk": {
+    "folds": [
+      {
+        "train": 406242,
+        "start": "2026-11-04",
+        "end": "2026-11-17",
+        "drift": {
+          "scope": "train",
+          "rows": 406242,
+          "days": 29,
+          "status": "drift",
+          "auc": 0.8331621840244198,
+          "downweighted": 257281,
+          "first": "2026-09-22",
+          "last": "2026-11-03",
+          "fold_auc": [
+            0.8760856472068083,
+            0.7701896669897118,
+            0.8532112378767389
+          ],
+          "recent_from": "2026-10-19",
+          "recent_rows": 134941,
+          "mean_weight": 0.6833568215370178,
+          "drivers": [
+            "energy_48_tone",
+            "rates_48_count",
+            "local_48_count",
+            "vix",
+            "brent",
+            "energy_48_count",
+            "gold_h24"
+          ]
+        },
+        "scores": {
+          "majority": {
+            "rows": 151275,
+            "correct": 57938,
+            "accuracy": 0.3829978515947777,
+            "macro_f1": 0.18462205184827585
+          },
+          "reversal": {
+            "rows": 151275,
+            "correct": 67744,
+            "accuracy": 0.44782019500908943,
+            "macro_f1": 0.4459173716536407
+          },
+          "price": {
+            "rows": 151275,
+            "correct": 74956,
+            "accuracy": 0.4954949595108247,
+            "macro_f1": 0.4864380120746928
+          },
+          "market": {
+            "rows": 151275,
+            "correct": 75470,
+            "accuracy": 0.4988927450008263,
+            "macro_f1": 0.49412862247184236
+          },
+          "global": {
+            "rows": 151275,
+            "correct": 75243,
+            "accuracy": 0.4973921665840357,
+            "macro_f1": 0.49018355827340976
+          },
+          "weighted": {
+            "rows": 151275,
+            "correct": 75778,
+            "accuracy": 0.5009287721037845,
+            "macro_f1": 0.491947591734408
+          },
+          "permuted": {
+            "rows": 151275,
+            "correct": 57898,
+            "accuracy": 0.38273343249049746,
+            "macro_f1": 0.18668861143315965
+          }
+        }
+      },
+      {
+        "train": 557517,
+        "start": "2026-11-18",
+        "end": "2026-12-01",
+        "drift": {
+          "scope": "train",
+          "rows": 557517,
+          "days": 39,
+          "status": "ok",
+          "auc": 0.4791763532751401,
+          "downweighted": 0,
+          "first": "2026-09-22",
+          "last": "2026-11-17",
+          "fold_auc": [
+            0.5138410192944266,
+            0.5636093349101023,
+            0.3600787056208911
+          ],
+          "recent_from": "2026-10-30",
+          "recent_rows": 194446,
+          "mean_weight": 1.0,
+          "drivers": [
+            "energy_48_tone",
+            "rates_48_count",
+            "market_h24",
+            "local_48_tone",
+            "dax",
+            "conflict_48_tone",
+            "vix_h24"
+          ]
+        },
+        "scores": {
+          "majority": {
+            "rows": 125800,
+            "correct": 49403,
+            "accuracy": 0.3927106518282989,
+            "macro_f1": 0.18798384350344077
+          },
+          "reversal": {
+            "rows": 125800,
+            "correct": 57002,
+            "accuracy": 0.4531160572337043,
+            "macro_f1": 0.4526793807059508
+          },
+          "price": {
+            "rows": 125800,
+            "correct": 63406,
+            "accuracy": 0.5040222575516693,
+            "macro_f1": 0.49746980245192257
+          },
+          "market": {
+            "rows": 125800,
+            "correct": 63700,
+            "accuracy": 0.5063593004769475,
+            "macro_f1": 0.5018366707321407
+          },
+          "global": {
+            "rows": 125800,
+            "correct": 62920,
+            "accuracy": 0.5001589825119237,
+            "macro_f1": 0.4982371573833779
+          },
+          "weighted": {
+            "rows": 125800,
+            "correct": 62920,
+            "accuracy": 0.5001589825119237,
+            "macro_f1": 0.4982371573833779
+          },
+          "permuted": {
+            "rows": 125800,
+            "correct": 49402,
+            "accuracy": 0.3927027027027027,
+            "macro_f1": 0.1916569133236998
+          }
+        }
+      },
+      {
+        "train": 683317,
+        "start": "2026-12-02",
+        "end": "2026-12-15",
+        "drift": {
+          "scope": "train",
+          "rows": 683317,
+          "days": 49,
+          "status": "ok",
+          "auc": 0.3837644657136681,
+          "downweighted": 0,
+          "first": "2026-09-22",
+          "last": "2026-12-01",
+          "fold_auc": [
+            0.2350730645935345,
+            0.47142103896547954,
+            0.44479929358199044
+          ],
+          "recent_from": "2026-11-09",
+          "recent_rows": 230549,
+          "mean_weight": 1.0,
+          "drivers": [
+            "conflict_48_tone",
+            "local_48_tone",
+            "market",
+            "vix_h24",
+            "risk_48_tone",
+            "sp500_h6",
+            "energy_48_tone"
+          ]
+        },
+        "scores": {
+          "majority": {
+            "rows": 119016,
+            "correct": 45351,
+            "accuracy": 0.3810496067755596,
+            "macro_f1": 0.18394203215974012
+          },
+          "reversal": {
+            "rows": 119016,
+            "correct": 52633,
+            "accuracy": 0.44223465752503865,
+            "macro_f1": 0.43996408257994374
+          },
+          "price": {
+            "rows": 119016,
+            "correct": 58564,
+            "accuracy": 0.49206829333871077,
+            "macro_f1": 0.482467082170452
+          },
+          "market": {
+            "rows": 119016,
+            "correct": 58751,
+            "accuracy": 0.4936395106540297,
+            "macro_f1": 0.4878080834856286
+          },
+          "global": {
+            "rows": 119016,
+            "correct": 58753,
+            "accuracy": 0.49365631511729513,
+            "macro_f1": 0.489266161637902
+          },
+          "weighted": {
+            "rows": 119016,
+            "correct": 58753,
+            "accuracy": 0.49365631511729513,
+            "macro_f1": 0.489266161637902
+          },
+          "permuted": {
+            "rows": 119016,
+            "correct": 45299,
+            "accuracy": 0.38061269073065807,
+            "macro_f1": 0.18583039721752673
+          }
+        }
+      }
+    ],
+    "sessions": 30,
+    "aggregate": {
+      "majority": {
+        "rows": 396091,
+        "correct": 152692,
+        "accuracy": 0.3854972720915143,
+        "macro_f1": 0.1854916545641295,
+        "interval": [
+          0.37763359731584756,
+          0.39445264813789316
+        ],
+        "delta_vs_price_interval": [
+          -0.11896946113419682,
+          -0.10284690435953926
+        ]
+      },
+      "reversal": {
+        "rows": 396091,
+        "correct": 177379,
+        "accuracy": 0.4478238586587426,
+        "macro_f1": 0.4463011281620188,
+        "interval": [
+          0.4429665251612162,
+          0.45219759667821385
+        ],
+        "delta_vs_price_interval": [
+          -0.05364407212748003,
+          -0.04530711037400838
+        ]
+      },
+      "price": {
+        "rows": 396091,
+        "correct": 196926,
+        "accuracy": 0.4971736292922586,
+        "macro_f1": 0.488795852950237,
+        "interval": [
+          0.49308046521049853,
+          0.5016544864586419
+        ],
+        "delta_vs_price_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "market": {
+        "rows": 396091,
+        "correct": 197921,
+        "accuracy": 0.4996856782910998,
+        "macro_f1": 0.49478275706181235,
+        "interval": [
+          0.49477288777934014,
+          0.5044955100282899
+        ],
+        "delta_vs_price_interval": [
+          -0.001179729954346845,
+          0.006018162342515759
+        ]
+      },
+      "global": {
+        "rows": 396091,
+        "correct": 196916,
+        "accuracy": 0.4971483825686522,
+        "macro_f1": 0.49264230641518153,
+        "interval": [
+          0.4929060014321643,
+          0.5013038182382065
+        ],
+        "delta_vs_price_interval": [
+          -0.0032072804799880366,
+          0.0027982385437147613
+        ]
+      },
+      "weighted": {
+        "rows": 396091,
+        "correct": 197451,
+        "accuracy": 0.4984990822815969,
+        "macro_f1": 0.4934446921594171,
+        "interval": [
+          0.49413197108028667,
+          0.5025314520156676
+        ],
+        "delta_vs_price_interval": [
+          -0.002132049925690258,
+          0.004195533199996383
+        ]
+      },
+      "permuted": {
+        "rows": 396091,
+        "correct": 152599,
+        "accuracy": 0.3852624775619744,
+        "macro_f1": 0.18799974490337443,
+        "interval": [
+          0.3774251219342159,
+          0.39419360538606685
+        ],
+        "delta_vs_price_interval": [
+          -0.11920619819725257,
+          -0.10309824782486919
+        ]
+      }
+    }
+  }
+}

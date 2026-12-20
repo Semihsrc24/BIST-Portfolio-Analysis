@@ -1,0 +1,477 @@
+{
+  "symbol_snapshot": "2026-12-14",
+  "files": {
+    "bist_ohlcv_10y.csv": {
+      "input_rows": 60469,
+      "invalid_key": 0,
+      "duplicates": 0,
+      "conflicting_rows": 0,
+      "non_finite": 0,
+      "invalid_ohlcv": 0,
+      "retired_code": 0,
+      "zero_volume_with_range": 63,
+      "zero_volume": 972,
+      "clean_rows": 59497,
+      "symbols": {
+        "AKBNK.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "ASELS.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2493,
+          "missing_sessions": 12
+        },
+        "AYGAZ.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "BIMAS.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "ENKAI.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "EREGL.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "FROTO.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2505,
+          "missing_sessions": 0
+        },
+        "GARAN.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "HALKB.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "HEKTS.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "ISCTR.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "KCHOL.IS": {
+          "first": "2016-04-26",
+          "last": "2026-04-20",
+          "rows": 2500,
+          "missing_sessions": 1
+        },
+        "MGROS.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "PETKM.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "SASA.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2443,
+          "missing_sessions": 62
+        },
+        "SISE.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "SOKM.IS": {
+          "first": "2018-05-18",
+          "last": "2026-04-20",
+          "rows": 1981,
+          "missing_sessions": 1
+        },
+        "TCELL.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2503,
+          "missing_sessions": 2
+        },
+        "THYAO.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "TTKOM.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2505,
+          "missing_sessions": 0
+        },
+        "TUPRS.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "ULKER.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "VAKBN.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2504,
+          "missing_sessions": 1
+        },
+        "YKBNK.IS": {
+          "first": "2016-04-20",
+          "last": "2026-04-20",
+          "rows": 2503,
+          "missing_sessions": 2
+        }
+      },
+      "inactive_or_renamed": [],
+      "return_quantiles": {
+        "0.01": -0.0673939142751267,
+        "0.25": -0.012061980833611097,
+        "0.5": 0.0,
+        "0.75": 0.014150943396226356,
+        "0.99": 0.07756411002483433
+      },
+      "review_moves_over_20pct": [
+        {
+          "symbol": "ASELS.IS",
+          "date": "2023-02-15",
+          "return": 0.220126
+        },
+        {
+          "symbol": "AYGAZ.IS",
+          "date": "2022-09-01",
+          "return": 0.725296
+        },
+        {
+          "symbol": "AYGAZ.IS",
+          "date": "2023-02-15",
+          "return": 0.220896
+        },
+        {
+          "symbol": "ENKAI.IS",
+          "date": "2023-02-15",
+          "return": 0.201027
+        },
+        {
+          "symbol": "HEKTS.IS",
+          "date": "2021-04-30",
+          "return": 0.441115
+        },
+        {
+          "symbol": "HEKTS.IS",
+          "date": "2022-10-12",
+          "return": 0.293272
+        },
+        {
+          "symbol": "HEKTS.IS",
+          "date": "2023-02-15",
+          "return": 0.222045
+        },
+        {
+          "symbol": "HEKTS.IS",
+          "date": "2024-09-09",
+          "return": -0.648467
+        },
+        {
+          "symbol": "PETKM.IS",
+          "date": "2023-02-15",
+          "return": 0.201707
+        },
+        {
+          "symbol": "SASA.IS",
+          "date": "2017-05-22",
+          "return": 0.200003
+        },
+        {
+          "symbol": "SASA.IS",
+          "date": "2025-08-28",
+          "return": 0.219697
+        },
+        {
+          "symbol": "SASA.IS",
+          "date": "2026-04-20",
+          "return": 0.281633
+        },
+        {
+          "symbol": "THYAO.IS",
+          "date": "2023-02-15",
+          "return": 0.216522
+        },
+        {
+          "symbol": "ULKER.IS",
+          "date": "2023-02-15",
+          "return": 0.207607
+        }
+      ]
+    },
+    "bist_ohlcv_3y.csv": {
+      "input_rows": 19803,
+      "invalid_key": 0,
+      "duplicates": 0,
+      "conflicting_rows": 0,
+      "non_finite": 0,
+      "invalid_ohlcv": 0,
+      "retired_code": 0,
+      "zero_volume_with_range": 61,
+      "zero_volume": 64,
+      "clean_rows": 19739,
+      "symbols": {
+        "AKBNK.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "ASELS.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "AYGAZ.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "BIMAS.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "ENKAI.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "EREGL.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "FROTO.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "GARAN.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "HALKB.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "HEKTS.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "ISCTR.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "KCHOL.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "MGROS.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "PETKM.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "SASA.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 764,
+          "missing_sessions": 61
+        },
+        "SISE.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "SOKM.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "TCELL.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "THYAO.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "TTKOM.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "TUPRS.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "ULKER.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "VAKBN.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        },
+        "YKBNK.IS": {
+          "first": "2023-01-02",
+          "last": "2026-04-20",
+          "rows": 825,
+          "missing_sessions": 0
+        }
+      },
+      "inactive_or_renamed": [],
+      "return_quantiles": {
+        "0.01": -0.06821459143520421,
+        "0.25": -0.014449833123614586,
+        "0.5": 0.0,
+        "0.75": 0.015930855163245328,
+        "0.99": 0.08063642088004044
+      },
+      "review_moves_over_20pct": [
+        {
+          "symbol": "ASELS.IS",
+          "date": "2023-02-15",
+          "return": 0.220126
+        },
+        {
+          "symbol": "AYGAZ.IS",
+          "date": "2023-02-15",
+          "return": 0.220896
+        },
+        {
+          "symbol": "ENKAI.IS",
+          "date": "2023-02-15",
+          "return": 0.201027
+        },
+        {
+          "symbol": "HEKTS.IS",
+          "date": "2023-02-15",
+          "return": 0.222045
+        },
+        {
+          "symbol": "HEKTS.IS",
+          "date": "2024-09-09",
+          "return": -0.648467
+        },
+        {
+          "symbol": "PETKM.IS",
+          "date": "2023-02-15",
+          "return": 0.201707
+        },
+        {
+          "symbol": "SASA.IS",
+          "date": "2025-08-28",
+          "return": 0.219697
+        },
+        {
+          "symbol": "SASA.IS",
+          "date": "2026-04-20",
+          "return": 0.281633
+        },
+        {
+          "symbol": "THYAO.IS",
+          "date": "2023-02-15",
+          "return": 0.216522
+        },
+        {
+          "symbol": "ULKER.IS",
+          "date": "2023-02-15",
+          "return": 0.207607
+        }
+      ]
+    }
+  },
+  "overlap": [
+    {
+      "files": [
+        "bist_ohlcv_10y.csv",
+        "bist_ohlcv_3y.csv"
+      ],
+      "common_keys": 19739,
+      "differing_values": {
+        "open": 0,
+        "high": 0,
+        "low": 0,
+        "close": 0,
+        "volume": 0
+      }
+    }
+  ]
+}

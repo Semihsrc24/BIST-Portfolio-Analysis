@@ -1,0 +1,28 @@
+{
+  "scope": "download",
+  "rows": 410,
+  "days": 91,
+  "status": "ok",
+  "auc": 0.38491622055901525,
+  "downweighted": 0,
+  "first": "2026-01-12",
+  "last": "2026-12-09",
+  "fold_auc": [
+    0.391304347826087,
+    0.43020367610531546,
+    0.3332406377456433
+  ],
+  "recent_from": "2026-07-31",
+  "recent_rows": 187,
+  "mean_weight": 1.0,
+  "drivers": [
+    "profit_assets",
+    "net_margin",
+    "equity_ratio",
+    "sales_growth",
+    "current_ratio"
+  ],
+  "quality": {
+    "rows": 410
+  }
+}

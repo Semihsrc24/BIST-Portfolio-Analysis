@@ -1,0 +1,186 @@
+{
+  "coverage": {
+    "sentiment": 290,
+    "tone": 70,
+    "equity_ratio": 300,
+    "current_ratio": 240,
+    "net_margin": 230,
+    "profit_assets": 300,
+    "sales_growth": 230
+  },
+  "symbols": 30,
+  "rows": 300,
+  "scores": {
+    "direct": {
+      "rows": 300,
+      "correct": 146,
+      "accuracy": 0.4866666666666667,
+      "macro_f1": 0.44428713258136215,
+      "classes": {
+        "SAT": {
+          "precision": 0.6902654867256637,
+          "recall": 0.48148148148148145,
+          "f1": 0.5672727272727273,
+          "actual": 162,
+          "predicted": 113
+        },
+        "TUT": {
+          "precision": 0.8571428571428571,
+          "recall": 0.1935483870967742,
+          "f1": 0.3157894736842105,
+          "actual": 62,
+          "predicted": 14
+        },
+        "AL": {
+          "precision": 0.3236994219653179,
+          "recall": 0.7368421052631579,
+          "f1": 0.4497991967871486,
+          "actual": 76,
+          "predicted": 173
+        }
+      },
+      "confusion_matrix": [
+        [
+          78,
+          2,
+          82
+        ],
+        [
+          15,
+          12,
+          35
+        ],
+        [
+          20,
+          0,
+          56
+        ]
+      ]
+    },
+    "accuracy": {
+      "rows": 300,
+      "correct": 151,
+      "accuracy": 0.5033333333333333,
+      "macro_f1": 0.45418874211443866,
+      "classes": {
+        "SAT": {
+          "precision": 0.6935483870967742,
+          "recall": 0.5308641975308642,
+          "f1": 0.6013986013986014,
+          "actual": 162,
+          "predicted": 124
+        },
+        "TUT": {
+          "precision": 0.8571428571428571,
+          "recall": 0.1935483870967742,
+          "f1": 0.3157894736842105,
+          "actual": 62,
+          "predicted": 14
+        },
+        "AL": {
+          "precision": 0.3271604938271605,
+          "recall": 0.6973684210526315,
+          "f1": 0.44537815126050423,
+          "actual": 76,
+          "predicted": 162
+        }
+      },
+      "confusion_matrix": [
+        [
+          86,
+          2,
+          74
+        ],
+        [
+          15,
+          12,
+          35
+        ],
+        [
+          23,
+          0,
+          53
+        ]
+      ]
+    },
+    "balanced": {
+      "rows": 300,
+      "correct": 113,
+      "accuracy": 0.37666666666666665,
+      "macro_f1": 0.3461305769785828,
+      "classes": {
+        "SAT": {
+          "precision": 0.8387096774193549,
+          "recall": 0.16049382716049382,
+          "f1": 0.2694300518134715,
+          "actual": 162,
+          "predicted": 31
+        },
+        "TUT": {
+          "precision": 0.8571428571428571,
+          "recall": 0.1935483870967742,
+          "f1": 0.3157894736842105,
+          "actual": 62,
+          "predicted": 14
+        },
+        "AL": {
+          "precision": 0.29411764705882354,
+          "recall": 0.9868421052631579,
+          "f1": 0.45317220543806647,
+          "actual": 76,
+          "predicted": 255
+        }
+      },
+      "confusion_matrix": [
+        [
+          26,
+          2,
+          134
+        ],
+        [
+          4,
+          12,
+          46
+        ],
+        [
+          1,
+          0,
+          75
+        ]
+      ]
+    }
+  },
+  "simulation": {
+    "direct": {
+      "trades": 173,
+      "cost_bps_per_side": 5.0,
+      "net": -0.007543055613609129,
+      "max_drawdown": -0.007543055613609129,
+      "daily": {
+        "2026-12-18": -0.007543055613609129
+      },
+      "daily_sharpe": null
+    },
+    "accuracy": {
+      "trades": 162,
+      "cost_bps_per_side": 5.0,
+      "net": -0.007143107845136165,
+      "max_drawdown": -0.007143107845136165,
+      "daily": {
+        "2026-12-18": -0.007143107845136165
+      },
+      "daily_sharpe": null
+    },
+    "balanced": {
+      "trades": 255,
+      "cost_bps_per_side": 5.0,
+      "net": -0.01175498475330694,
+      "max_drawdown": -0.01175498475330694,
+      "daily": {
+        "2026-12-18": -0.01175498475330694
+      },
+      "daily_sharpe": null
+    }
+  },
+  "changed_scores": 290
+}

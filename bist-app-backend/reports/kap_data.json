@@ -1,0 +1,30 @@
+{
+  "last_quarters": {
+    "2026Q3": 87,
+    "2026Q2": 1
+  },
+  "unique_ids": 9447,
+  "duplicate_keys": 0,
+  "announcements": 9447,
+  "events": 5825,
+  "event_stocks": 88,
+  "event_start": "2025-12-15T08:30:47",
+  "event_end": "2026-12-14T19:47:51",
+  "requested": 410,
+  "parsed": 410,
+  "stocks": 88,
+  "missing_files": 0,
+  "rejected": {},
+  "units": {
+    "1000TL": 231,
+    "TL": 135,
+    "1000000TL": 44
+  },
+  "ratio_counts": {
+    "equity_ratio": 410,
+    "current_ratio": 338,
+    "net_margin": 309,
+    "profit_assets": 410,
+    "sales_growth": 309
+  }
+}

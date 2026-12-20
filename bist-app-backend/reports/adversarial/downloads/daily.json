@@ -1,0 +1,37 @@
+{
+  "scope": "download",
+  "rows": 2207102,
+  "days": 6601,
+  "status": "drift",
+  "auc": 0.8418419484159552,
+  "downweighted": 0,
+  "first": "2000-05-10",
+  "last": "2026-12-15",
+  "fold_auc": [
+    0.8601434505116746,
+    0.8674398758516152,
+    0.7979425188845757
+  ],
+  "recent_from": "2018-02-28",
+  "recent_rows": 1039709,
+  "mean_weight": 1.0,
+  "drivers": [
+    "body",
+    "log_volume",
+    "position",
+    "span"
+  ],
+  "quality": {
+    "input_rows": 2299173,
+    "invalid_key": 0,
+    "duplicates": 0,
+    "conflicting_rows": 0,
+    "non_finite": 0,
+    "invalid_ohlcv": 3784,
+    "retired_code": 0,
+    "zero_volume_with_range": 1323,
+    "zero_volume": 87237,
+    "clean_rows": 2207102,
+    "extreme_or_weekend": 1050
+  }
+}
